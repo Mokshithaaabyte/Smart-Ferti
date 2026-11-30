@@ -305,3 +305,61 @@ function updatePHScale() {
 }
 document.getElementById("ph").addEventListener("input", updatePHScale);
 document.getElementById("language").addEventListener("change", updatePHScale);
+// Smart Ferti Chatbot
+
+function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const messages = document.getElementById("chatMessages");
+    const language = document.getElementById("language").value;
+
+    const question = input.value.trim().toLowerCase();
+
+    if (question === "") {
+        return;
+    }
+
+    const userMessage = document.createElement("p");
+    userMessage.textContent = "You: " + input.value;
+    messages.appendChild(userMessage);
+
+    let answer = "";
+
+    if (question.includes("rice") || question.includes("వరి")) {
+        answer = language === "te"
+            ? "వరి పంటకు ఎరువుల సూచనలు నేల పరీక్ష మరియు పంట దశపై ఆధారపడి ఉంటాయి."
+            : "Rice fertilizer needs depend on soil test results and crop growth stage.";
+
+    } else if (question.includes("yellow") || question.includes("leaves") || question.includes("ఆకులు")) {
+        answer = language === "te"
+            ? "ఆకులు పసుపు రంగులోకి మారడానికి అనేక కారణాలు ఉండవచ్చు. నేల మరియు మొక్కలను పరిశీలించండి."
+            : "Yellow leaves can have several causes. Check soil conditions and inspect the plant.";
+
+    } else if (question.includes("ph") || question.includes("soil")) {
+        answer = language === "te"
+            ? "నేల pH మరియు పోషక స్థాయిలను తెలుసుకోవడానికి నేల పరీక్ష చేయించండి."
+            : "Get a soil test to understand soil pH and nutrient levels.";
+
+    } else if (question.includes("water") || question.includes("నీరు")) {
+        answer = language === "te"
+            ? "నేల తేమ మరియు వాతావరణ పరిస్థితులను బట్టి నీరు పెట్టండి."
+            : "Water crops according to soil moisture and weather conditions.";
+
+    } else if (question.includes("fertilizer") || question.includes("ఎరువు")) {
+        answer = language === "te"
+            ? "సరైన ఎరువును ఎంచుకోవడానికి నేల పరీక్ష ఫలితాలను ఉపయోగించండి."
+            : "Use soil test results to choose suitable fertilizers.";
+
+    } else {
+        answer = language === "te"
+            ? "క్షమించండి, ఈ ప్రశ్నకు ప్రస్తుతం సమాధానం అందుబాటులో లేదు."
+            : "Sorry, I don't have an answer for this question yet.";
+    }
+
+    const botMessage = document.createElement("p");
+    botMessage.className = "bot-message";
+    botMessage.textContent = "Smart Ferti: " + answer;
+    messages.appendChild(botMessage);
+
+    input.value = "";
+    messages.scrollTop = messages.scrollHeight;
+}
