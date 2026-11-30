@@ -311,49 +311,178 @@ function sendMessage() {
     const input = document.getElementById("chatInput");
     const messages = document.getElementById("chatMessages");
     const language = document.getElementById("language").value;
-
     const question = input.value.trim().toLowerCase();
 
-    if (question === "") {
-        return;
-    }
+    if (question === "") return;
+
+    const te = language === "te";
 
     const userMessage = document.createElement("p");
     userMessage.textContent = "You: " + input.value;
     messages.appendChild(userMessage);
 
-    let answer = "";
+    const topics = [
+        {
+            keys: ["rice", "వరి"],
+            en: "Rice fertilizer needs depend on soil test results, crop variety and growth stage. Consult local agricultural guidance.",
+            te: "వరి పంటకు ఎరువుల అవసరాలు నేల పరీక్ష, పంట రకం మరియు పెరుగుదల దశపై ఆధారపడి ఉంటాయి."
+        },
+        {
+            keys: ["maize", "corn", "మొక్కజొన్న"],
+            en: "Maize needs balanced nutrients, suitable sunlight and proper water management.",
+            te: "మొక్కజొన్నకు సమతుల్య పోషకాలు, తగిన సూర్యకాంతి మరియు సరైన నీటి నిర్వహణ అవసరం."
+        },
+        {
+            keys: ["cotton", "పత్తి"],
+            en: "Cotton needs suitable soil, balanced nutrients and regular crop monitoring.",
+            te: "పత్తి పంటకు అనుకూలమైన నేల, సమతుల్య పోషకాలు మరియు క్రమమైన పంట పరిశీలన అవసరం."
+        },
+        {
+            keys: ["chilli", "chili", "మిరప"],
+            en: "Chilli plants need proper drainage, balanced nutrients and regular monitoring for pests.",
+            te: "మిరప మొక్కలకు మంచి నీటి పారుదల, సమతుల్య పోషకాలు మరియు పురుగుల పరిశీలన అవసరం."
+        },
+        {
+            keys: ["tomato", "టమాట"],
+            en: "Tomato plants need sunlight, suitable watering and balanced nutrients.",
+            te: "టమాట మొక్కలకు సూర్యకాంతి, తగిన నీరు మరియు సమతుల్య పోషకాలు అవసరం."
+        },
+        {
+            keys: ["groundnut", "వేరుశనగ"],
+            en: "Groundnut grows best in suitable well-drained soil. Soil testing helps guide nutrient management.",
+            te: "వేరుశనగ పంటకు మంచి నీటి పారుదల ఉన్న అనుకూల నేల అవసరం. నేల పరీక్ష పోషకాల నిర్వహణకు సహాయపడుతుంది."
+        },
+        {
+            keys: ["wheat", "గోధుమ"],
+            en: "Wheat needs suitable soil, balanced nutrients and proper irrigation.",
+            te: "గోధుమ పంటకు అనుకూలమైన నేల, సమతుల్య పోషకాలు మరియు సరైన నీటి పారుదల అవసరం."
+        },
+        {
+            keys: ["nitrogen", "నత్రజని"],
+            en: "Nitrogen supports leafy and vegetative growth. Apply it according to soil testing and crop recommendations.",
+            te: "నత్రజని ఆకులు మరియు మొక్క పెరుగుదలకు సహాయపడుతుంది. నేల పరీక్ష మరియు పంట సూచనల ప్రకారం ఉపయోగించండి."
+        },
+        {
+            keys: ["phosphorus", "భాస్వరం"],
+            en: "Phosphorus supports root development and energy transfer in plants.",
+            te: "భాస్వరం వేర్ల పెరుగుదలకు మరియు మొక్కల శక్తి మార్పిడికి సహాయపడుతుంది."
+        },
+        {
+            keys: ["potassium", "పొటాషియం"],
+            en: "Potassium supports water regulation and general plant health.",
+            te: "పొటాషియం నీటి నియంత్రణకు మరియు మొక్కల ఆరోగ్యానికి సహాయపడుతుంది."
+        },
+        {
+            keys: ["yellow", "yellow leaves", "ఆకులు పసుపు"],
+            en: "Yellow leaves can result from nutrient deficiencies, watering problems, pests or diseases. Inspect the plant and consider a soil test.",
+            te: "ఆకులు పసుపు రంగులోకి మారడానికి పోషకాల లోపం, నీటి సమస్యలు, పురుగులు లేదా వ్యాధులు కారణం కావచ్చు."
+        },
+        {
+            keys: ["soil ph", "ph value", "ph level", "నేల ph"],
+            en: "Soil pH indicates how acidic or alkaline the soil is. A soil test helps determine suitable soil management.",
+            te: "నేల pH అనేది నేల ఆమ్ల లేదా క్షార స్వభావాన్ని తెలియజేస్తుంది. నేల పరీక్ష సరైన నిర్వహణకు సహాయపడుతుంది."
+        },
+        {
+            keys: ["soil", "నేల"],
+            en: "Healthy soil needs suitable pH, organic matter, balanced nutrients and good drainage.",
+            te: "ఆరోగ్యకరమైన నేలకు సరైన pH, సేంద్రియ పదార్థం, సమతుల్య పోషకాలు మరియు మంచి నీటి పారుదల అవసరం."
+        },
+        {
+            keys: ["water", "irrigation", "నీరు", "నీటిపారుదల"],
+            en: "Water crops according to soil moisture, crop stage and weather conditions. Avoid overwatering.",
+            te: "నేల తేమ, పంట దశ మరియు వాతావరణ పరిస్థితులను బట్టి నీరు పెట్టండి. అధిక నీటిని నివారించండి."
+        },
+        {
+            keys: ["organic farming", "సేంద్రియ వ్యవసాయం"],
+            en: "Organic farming uses practices such as composting, crop rotation and organic matter management.",
+            te: "సేంద్రియ వ్యవసాయంలో కంపోస్టు, పంట మార్పిడి మరియు సేంద్రియ పదార్థాల నిర్వహణ వంటి పద్ధతులు ఉపయోగిస్తారు."
+        },
+        {
+            keys: ["vermicompost", "వర్మీ కంపోస్టు"],
+            en: "Vermicompost is organic manure produced with the help of earthworms.",
+            te: "వానపాముల సహాయంతో తయారయ్యే సేంద్రియ ఎరువును వర్మీ కంపోస్టు అంటారు."
+        },
+        {
+            keys: ["compost", "కంపోస్టు"],
+            en: "Compost is decomposed organic material that can improve soil structure and organic matter.",
+            te: "కుళ్లిన సేంద్రియ పదార్థంతో తయారయ్యే కంపోస్టు నేల నిర్మాణాన్ని మరియు సేంద్రియ పదార్థాన్ని మెరుగుపరుస్తుంది."
+        },
+        {
+            keys: ["crop disease", "plant disease", "వ్యాధి"],
+            en: "Crop diseases may be caused by fungi, bacteria or viruses. Identify the symptoms carefully and consult an agricultural expert.",
+            te: "పంట వ్యాధులు శిలీంధ్రాలు, బ్యాక్టీరియా లేదా వైరస్‌ల వల్ల రావచ్చు. లక్షణాలను పరిశీలించి వ్యవసాయ నిపుణుడిని సంప్రదించండి."
+        },
+        {
+            keys: ["pest", "insects", "పురుగులు"],
+            en: "Monitor crops regularly for pests. Identify the pest before choosing a suitable management method.",
+            te: "పురుగుల కోసం పంటలను క్రమం తప్పకుండా పరిశీలించండి. నియంత్రణ పద్ధతిని ఎంచుకునే ముందు పురుగును గుర్తించండి."
+        },
+        {
+            keys: ["sunlight", "సూర్యకాంతి"],
+            en: "Sunlight helps plants perform photosynthesis and produce food for growth.",
+            te: "సూర్యకాంతి మొక్కలు కిరణజన్య సంయోగక్రియ ద్వారా ఆహారాన్ని తయారు చేసుకోవడానికి సహాయపడుతుంది."
+        },
+        {
+            keys: ["harvest", "పంట కోత"],
+            en: "Harvest crops at the appropriate maturity stage. Timing depends on the crop variety and local conditions.",
+            te: "పంట రకం మరియు స్థానిక పరిస్థితులను బట్టి సరైన పరిపక్వ దశలో పంట కోత చేయాలి."
+        },
+        {
+            keys: ["crop rotation", "పంట మార్పిడి"],
+            en: "Crop rotation means growing different crops in sequence on the same field. It can help maintain soil health.",
+            te: "ఒకే పొలంలో వరుసగా వేర్వేరు పంటలు పండించడాన్ని పంట మార్పిడి అంటారు. ఇది నేల ఆరోగ్యాన్ని కాపాడటానికి సహాయపడుతుంది."
+        },
+        {
+            keys: ["drainage", "నీటి పారుదల"],
+            en: "Good drainage prevents excess water from remaining around plant roots.",
+            te: "మంచి నీటి పారుదల మొక్కల వేర్ల దగ్గర అధిక నీరు నిల్వ ఉండకుండా సహాయపడుతుంది."
+        },
+        {
+            keys: ["sugarcane", "చెరకు"],
+            en: "Sugarcane needs suitable soil, adequate moisture and balanced nutrients throughout its growth.",
+            te: "చెరకు పంటకు అనుకూలమైన నేల, తగిన తేమ మరియు సమతుల్య పోషకాలు అవసరం."
+        },
+        {
+            keys: ["potato", "బంగాళాదుంప"],
+            en: "Potato grows best with suitable soil, good drainage and appropriate irrigation.",
+            te: "బంగాళాదుంపకు అనుకూలమైన నేల, మంచి నీటి పారుదల మరియు సరైన నీటి నిర్వహణ అవసరం."
+        },
+        {
+            keys: ["onion", "ఉల్లిపాయ"],
+            en: "Onion needs well-drained soil and careful water management.",
+            te: "ఉల్లిపాయ పంటకు మంచి నీటి పారుదల ఉన్న నేల మరియు జాగ్రత్తైన నీటి నిర్వహణ అవసరం."
+        },
+        {
+            keys: ["mango", "మామిడి"],
+            en: "Mango trees need suitable sunlight, soil conditions and seasonal care.",
+            te: "మామిడి చెట్లకు తగిన సూర్యకాంతి, నేల పరిస్థితులు మరియు కాలానుగుణ సంరక్షణ అవసరం."
+        },
+        {
+            keys: ["coconut", "కొబ్బరి"],
+            en: "Coconut palms need suitable growing conditions, moisture and balanced nutrients.",
+            te: "కొబ్బరి చెట్లకు అనుకూలమైన పెరుగుదల పరిస్థితులు, తేమ మరియు సమతుల్య పోషకాలు అవసరం."
+        },
+        {
+            keys: ["banana", "అరటి"],
+            en: "Banana plants need regular moisture, suitable drainage and balanced nutrients.",
+            te: "అరటి మొక్కలకు క్రమమైన తేమ, మంచి నీటి పారుదల మరియు సమతుల్య పోషకాలు అవసరం."
+        },
+        {
+            keys: ["sunflower", "పొద్దుతిరుగుడు"],
+            en: "Sunflower needs adequate sunlight and suitable soil moisture for healthy growth.",
+            te: "పొద్దుతిరుగుడు పంటకు ఆరోగ్యకరమైన పెరుగుదల కోసం తగిన సూర్యకాంతి మరియు నేల తేమ అవసరం."
+        }
+    ];
 
-    if (question.includes("rice") || question.includes("వరి")) {
-        answer = language === "te"
-            ? "వరి పంటకు ఎరువుల సూచనలు నేల పరీక్ష మరియు పంట దశపై ఆధారపడి ఉంటాయి."
-            : "Rice fertilizer needs depend on soil test results and crop growth stage.";
+    const match = topics.find(topic =>
+        topic.keys.some(key => question.includes(key))
+    );
 
-    } else if (question.includes("yellow") || question.includes("leaves") || question.includes("ఆకులు")) {
-        answer = language === "te"
-            ? "ఆకులు పసుపు రంగులోకి మారడానికి అనేక కారణాలు ఉండవచ్చు. నేల మరియు మొక్కలను పరిశీలించండి."
-            : "Yellow leaves can have several causes. Check soil conditions and inspect the plant.";
-
-    } else if (question.includes("ph") || question.includes("soil")) {
-        answer = language === "te"
-            ? "నేల pH మరియు పోషక స్థాయిలను తెలుసుకోవడానికి నేల పరీక్ష చేయించండి."
-            : "Get a soil test to understand soil pH and nutrient levels.";
-
-    } else if (question.includes("water") || question.includes("నీరు")) {
-        answer = language === "te"
-            ? "నేల తేమ మరియు వాతావరణ పరిస్థితులను బట్టి నీరు పెట్టండి."
-            : "Water crops according to soil moisture and weather conditions.";
-
-    } else if (question.includes("fertilizer") || question.includes("ఎరువు")) {
-        answer = language === "te"
-            ? "సరైన ఎరువును ఎంచుకోవడానికి నేల పరీక్ష ఫలితాలను ఉపయోగించండి."
-            : "Use soil test results to choose suitable fertilizers.";
-
-    } else {
-        answer = language === "te"
-            ? "క్షమించండి, ఈ ప్రశ్నకు ప్రస్తుతం సమాధానం అందుబాటులో లేదు."
-            : "Sorry, I don't have an answer for this question yet.";
-    }
+    let answer = match
+        ? (te ? match.te : match.en)
+        : (te
+            ? "క్షమించండి, ఈ ప్రశ్నకు సమాధానం ప్రస్తుతం అందుబాటులో లేదు. దయచేసి మరో వ్యవసాయ ప్రశ్న అడగండి."
+            : "Sorry, I don't have an answer to this question yet. Please try another farming question.");
 
     const botMessage = document.createElement("p");
     botMessage.className = "bot-message";
