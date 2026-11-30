@@ -304,3 +304,4 @@ function updatePHScale() {
     }
 }
 document.getElementById("ph").addEventListener("input", updatePHScale);
+document.getElementById("language").addEventListener("change", updatePHScale);
