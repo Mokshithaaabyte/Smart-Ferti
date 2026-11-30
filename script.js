@@ -263,3 +263,27 @@ document.getElementById("cameraInput")
 document.getElementById("uploadInput")
     .addEventListener("change", previewCropImage);
 // Smart Ferti update
+function updatePHScale() {
+    const ph = Number(document.getElementById("ph").value);
+    const marker = document.getElementById("phMarker");
+    const status = document.getElementById("phStatus");
+
+    if (document.getElementById("ph").value === "" || ph < 0 || ph > 14) {
+        status.textContent = "Enter a pH value between 0 and 14";
+        marker.style.display = "none";
+        return;
+    }
+
+    marker.style.display = "block";
+    marker.style.left = (ph / 14 * 100) + "%";
+
+    if (ph < 6.5) {
+        status.textContent = "Low – Acidic";
+    } else if (ph <= 7.5) {
+        status.textContent = "Medium – Near Neutral";
+    } else {
+        status.textContent = "High – Alkaline";
+    }
+}
+
+document.getElementById("ph").addEventListener("input", updatePHScale);
