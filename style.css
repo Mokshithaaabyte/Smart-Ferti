@@ -177,3 +177,57 @@ button:hover {
     font-weight: bold;
     margin-top: 8px;
 }
+/* Smart Ferti Chatbot */
+
+.chatbot-container {
+    background: #ffffff;
+    color: #222;
+    padding: 20px;
+    margin: 25px auto;
+    max-width: 600px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+}
+
+.chatbot-container h2 {
+    text-align: center;
+    color: #16803c;
+}
+
+#chatMessages {
+    min-height: 150px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #f2f7f2;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.bot-message {
+    background: #dff5df;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.chat-input-area {
+    display: flex;
+    gap: 8px;
+}
+
+#chatInput {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+}
+
+.chat-input-area button {
+    padding: 10px 16px;
+    background: #16803c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
