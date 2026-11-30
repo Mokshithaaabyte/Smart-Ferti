@@ -323,6 +323,16 @@ function sendMessage() {
 
     const topics = [
         {
+    keys: ["nitrogen", "n"],
+    en: "Nitrogen helps plants grow leaves and stems. It is important for healthy plant growth.",
+    te: "నత్రజని మొక్కల ఆకులు మరియు కాండం పెరుగుదలకు సహాయపడుతుంది."
+},
+{
+    keys: ["vermicompost", "vermi compost"],
+    en: "Vermicompost is organic manure prepared using earthworms. It improves soil health.",
+    te: "వానపాముల సహాయంతో తయారయ్యే సేంద్రియ ఎరువును వర్మీ కంపోస్టు అంటారు."
+},
+        {
             keys: ["rice", "వరి"],
             en: "Rice fertilizer needs depend on soil test results, crop variety and growth stage. Consult local agricultural guidance.",
             te: "వరి పంటకు ఎరువుల అవసరాలు నేల పరీక్ష, పంట రకం మరియు పెరుగుదల దశపై ఆధారపడి ఉంటాయి."
