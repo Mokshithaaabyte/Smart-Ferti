@@ -141,3 +141,39 @@ button:hover {
     margin: 12px 0;
     line-height: 1.5;
 }
+.ph-scale {
+    margin: 10px 0 20px;
+    width: 100%;
+}
+
+.ph-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.ph-bar {
+    height: 18px;
+    border-radius: 10px;
+    background: linear-gradient(to right,
+        red, orange, yellow, green, blue);
+    position: relative;
+}
+
+#phMarker {
+    position: absolute;
+    left: 50%;
+    top: -5px;
+    width: 5px;
+    height: 28px;
+    background: black;
+    border: 2px solid white;
+    border-radius: 4px;
+}
+
+#phStatus {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 8px;
+}
