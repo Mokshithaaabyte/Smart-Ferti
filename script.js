@@ -277,13 +277,18 @@ function updatePHScale() {
     marker.style.display = "block";
     marker.style.left = (ph / 14 * 100) + "%";
 
-    if (ph < 6.5) {
-        status.textContent = "Low – Acidic";
-    } else if (ph <= 7.5) {
-        status.textContent = "Medium – Near Neutral";
-    } else {
-        status.textContent = "High – Alkaline";
-    }
+const advice = document.getElementById("phAdvice");
+
+if (ph < 6.5) {
+    status.textContent = "Low – Acidic";
+    advice.textContent = "Soil is acidic. Consider agricultural lime based on a soil test recommendation.";
+} else if (ph <= 7.5) {
+    status.textContent = "Medium – Near Neutral";
+    advice.textContent = "Soil pH is near neutral. Maintain soil health with balanced nutrient management.";
+} else {
+    status.textContent = "High – Alkaline";
+    advice.textContent = "Soil is alkaline. Consider gypsum only if a soil test confirms sodicity; seek local agricultural advice.";
+}
 }
 
 document.getElementById("ph").addEventListener("input", updatePHScale);
