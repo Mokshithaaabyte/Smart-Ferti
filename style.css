@@ -226,10 +226,13 @@ button:hover {
 }
 
 .chat-input-area button {
-    padding: 10px 16px;
+    flex: 0 0 auto;
+    width: auto;
+    padding: 10px 20px;
     background: #16803c;
     color: white;
     border: none;
     border-radius: 6px;
     cursor: pointer;
+    white-space: nowrap;
 }
