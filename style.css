@@ -215,10 +215,12 @@ button:hover {
     gap: 8px;
 }
 
-#chatInput {
-    flex: 1;
+.chat-input-area input#chatInput {
+    flex: 1 1 0;
+    width: 100%;
     min-width: 0;
-    padding: 10px;
+    box-sizing: border-box;
+    padding: 12px;
     border: 1px solid #aaa;
     border-radius: 6px;
 }
