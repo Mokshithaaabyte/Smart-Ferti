@@ -473,6 +473,13 @@ function sendMessage() {
             te: "పొద్దుతిరుగుడు పంటకు ఆరోగ్యకరమైన పెరుగుదల కోసం తగిన సూర్యకాంతి మరియు నేల తేమ అవసరం."
         }
     ];
+    if (question.includes("nitrogen")) {
+    question;
+}
+
+if (question.includes("vermicompost")) {
+    question;
+}
 
     const match = topics.find(topic =>
         topic.keys.some(key => question.includes(key))
