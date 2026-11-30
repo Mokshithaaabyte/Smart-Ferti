@@ -264,12 +264,19 @@ document.getElementById("uploadInput")
     .addEventListener("change", previewCropImage);
 // Smart Ferti update
 function updatePHScale() {
-    const ph = Number(document.getElementById("ph").value);
+    const phInput = document.getElementById("ph");
+    const ph = Number(phInput.value);
     const marker = document.getElementById("phMarker");
     const status = document.getElementById("phStatus");
+    const advice = document.getElementById("phAdvice");
+    const language = document.getElementById("language").value;
+    const te = language === "te";
 
-    if (document.getElementById("ph").value === "" || ph < 0 || ph > 14) {
-        status.textContent = "Enter a pH value between 0 and 14";
+    if (phInput.value === "" || ph < 0 || ph > 14) {
+        status.textContent = te
+            ? "0 నుండి 14 మధ్య pH విలువను నమోదు చేయండి"
+            : "Enter a pH value between 0 and 14";
+        advice.textContent = "";
         marker.style.display = "none";
         return;
     }
@@ -277,18 +284,23 @@ function updatePHScale() {
     marker.style.display = "block";
     marker.style.left = (ph / 14 * 100) + "%";
 
-const advice = document.getElementById("phAdvice");
+    if (ph < 6.5) {
+        status.textContent = te ? "తక్కువ – ఆమ్ల గుణం" : "Low – Acidic";
+        advice.textContent = te
+            ? "నేల ఆమ్ల గుణాన్ని కలిగి ఉంది. నేల పరీక్ష ఆధారంగా వ్యవసాయ సున్నాన్ని ఉపయోగించండి."
+            : "Soil is acidic. Consider agricultural lime based on a soil test recommendation.";
 
-if (ph < 6.5) {
-    status.textContent = "Low – Acidic";
-    advice.textContent = "Soil is acidic. Consider agricultural lime based on a soil test recommendation.";
-} else if (ph <= 7.5) {
-    status.textContent = "Medium – Near Neutral";
-    advice.textContent = "Soil pH is near neutral. Maintain soil health with balanced nutrient management.";
-} else {
-    status.textContent = "High – Alkaline";
-    advice.textContent = "Soil is alkaline. Consider gypsum only if a soil test confirms sodicity; seek local agricultural advice.";
-}
-}
+    } else if (ph <= 7.5) {
+        status.textContent = te ? "మధ్యస్థం – తటస్థ స్థితి" : "Medium – Near Neutral";
+        advice.textContent = te
+            ? "నేల pH దాదాపు తటస్థంగా ఉంది. సమతుల్య పోషకాల నిర్వహణతో నేల ఆరోగ్యాన్ని కాపాడండి."
+            : "Soil pH is near neutral. Maintain soil health with balanced nutrient management.";
 
+    } else {
+        status.textContent = te ? "ఎక్కువ – క్షార గుణం" : "High – Alkaline";
+        advice.textContent = te
+            ? "నేల క్షార గుణాన్ని కలిగి ఉంది. నేల పరీక్షలో సోడిసిటీ నిర్ధారణ అయితేనే జిప్సమ్ ఉపయోగించండి. స్థానిక వ్యవసాయ నిపుణుల సలహా తీసుకోండి."
+            : "Soil is alkaline. Consider gypsum only if a soil test confirms sodicity; seek local agricultural advice.";
+    }
+}
 document.getElementById("ph").addEventListener("input", updatePHScale);
