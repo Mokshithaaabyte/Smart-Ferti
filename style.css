@@ -236,3 +236,22 @@ button:hover {
     cursor: pointer;
     white-space: nowrap;
 }
+.chat-input-area {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-input-area input#chatInput {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+}
+
+.chat-input-area button {
+    width: auto !important;
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding: 12px 18px;
+}
