@@ -156,6 +156,9 @@ document.getElementById("organicType").options[2].text = "కంపోస్ట�
 document.getElementById("organicType").options[3].text = "పశువుల ఎరువు";
 document.getElementById("organicType").options[4].text = "వేప పిండి";
 document.getElementById("organicType").options[5].text = "పచ్చిరొట్ట ఎరువు";
+        document.getElementById("calendarTitle").innerText = "📅 పంటల క్యాలెండర్";
+document.getElementById("calendarCropLabel").innerText = "పంటను ఎంచుకోండి:";
+document.getElementById("calendarCrop").options[0].text = "పంటను ఎంచుకోండి";
     } else {
         document.getElementById("title").innerText = "Smart Fertilizer Recommendation System";
         document.getElementById("description").innerText = "Get suitable fertilizer recommendations for your crops.";
@@ -179,6 +182,9 @@ document.getElementById("organicType").options[2].text = "Compost";
 document.getElementById("organicType").options[3].text = "Farmyard Manure";
 document.getElementById("organicType").options[4].text = "Neem Cake";
 document.getElementById("organicType").options[5].text = "Green Manure";
+        document.getElementById("calendarTitle").innerText = "📅 Smart Crop Calendar";
+document.getElementById("calendarCropLabel").innerText = "Select Crop:";
+document.getElementById("calendarCrop").options[0].text = "Select Crop";
     }
 }
 document.getElementById("language").addEventListener("change", changeLanguage);
