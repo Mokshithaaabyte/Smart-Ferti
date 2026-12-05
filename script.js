@@ -324,7 +324,7 @@ function sendMessage() {
 
     const topics = [
         {
-    keys: ["nitrogen", "n"],
+keys: ["nitrogen", "n", "నైట్రోజన్", "నత్రజని"],
     en: "Nitrogen helps plants grow leaves and stems. It is important for healthy plant growth.",
     te: "నత్రజని మొక్కల ఆకులు మరియు కాండం పెరుగుదలకు సహాయపడుతుంది."
 },
