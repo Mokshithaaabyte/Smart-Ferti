@@ -547,3 +547,23 @@ recognition.maxAlternatives = 3;
 
     recognition.start();
 }
+function calculateCost() {
+    const quantity = Number(document.getElementById("fertilizerQuantity").value);
+    const price = Number(document.getElementById("fertilizerPrice").value);
+    const te = document.getElementById("language").value === "te";
+
+    const result = document.getElementById("costResult");
+
+    if (quantity <= 0 || price <= 0) {
+        result.innerText = te
+            ? "దయచేసి సరైన పరిమాణం మరియు ధర నమోదు చేయండి."
+            : "Please enter a valid quantity and price.";
+        return;
+    }
+
+    const total = quantity * price;
+
+    result.innerText = te
+        ? `మొత్తం ఖర్చు: ₹${total.toFixed(2)}`
+        : `Total Cost: ₹${total.toFixed(2)}`;
+}
