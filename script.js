@@ -510,6 +510,7 @@ if (question.includes("vermicompost")) {
     messages.scrollTop = messages.scrollHeight;
 }
 function startChatMic() {
+    alert("Microphone button clicked!");
     const SpeechRecognition =
         window.SpeechRecognition || window.webkitSpeechRecognition;
 
