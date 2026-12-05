@@ -148,6 +148,14 @@ document.getElementById("fertilizerLabel").innerText = "ఎరువు పే�
 document.getElementById("quantityLabel").innerText = "పరిమాణం (కిలోలు):";
 document.getElementById("priceLabel").innerText = "కిలోకు ధర (₹):";
 document.getElementById("calculateButton").innerText = "ఖర్చు లెక్కించండి";
+        document.getElementById("organicTitle").innerText = "🌿 సేంద్రియ ఎరువుల సూచనలు";
+document.getElementById("organicLabel").innerText = "సేంద్రియ ఎరువును ఎంచుకోండి:";
+document.getElementById("organicType").options[0].text = "ఎరువును ఎంచుకోండి";
+        document.getElementById("organicType").options[1].text = "వర్మీ కంపోస్టు";
+document.getElementById("organicType").options[2].text = "కంపోస్టు";
+document.getElementById("organicType").options[3].text = "పశువుల ఎరువు";
+document.getElementById("organicType").options[4].text = "వేప పిండి";
+document.getElementById("organicType").options[5].text = "పచ్చిరొట్ట ఎరువు";
     } else {
         document.getElementById("title").innerText = "Smart Fertilizer Recommendation System";
         document.getElementById("description").innerText = "Get suitable fertilizer recommendations for your crops.";
@@ -163,6 +171,14 @@ document.getElementById("fertilizerLabel").innerText = "Fertilizer Name:";
 document.getElementById("quantityLabel").innerText = "Quantity (kg):";
 document.getElementById("priceLabel").innerText = "Price per kg (₹):";
 document.getElementById("calculateButton").innerText = "Calculate Cost";
+        document.getElementById("organicTitle").innerText = "🌿 Organic Fertilizer Suggestions";
+document.getElementById("organicLabel").innerText = "Select Organic Fertilizer:";
+document.getElementById("organicType").options[0].text = "Select Fertilizer";
+       document.getElementById("organicType").options[1].text = "Vermicompost";
+document.getElementById("organicType").options[2].text = "Compost";
+document.getElementById("organicType").options[3].text = "Farmyard Manure";
+document.getElementById("organicType").options[4].text = "Neem Cake";
+document.getElementById("organicType").options[5].text = "Green Manure";
     }
 }
 document.getElementById("language").addEventListener("change", changeLanguage);
@@ -576,4 +592,44 @@ function calculateCost() {
     result.innerText = te
         ? `మొత్తం ఖర్చు: ₹${total.toFixed(2)}`
         : `Total Cost: ₹${total.toFixed(2)}`;
+}
+function showOrganicSuggestion() {
+    const type = document.getElementById("organicType").value;
+    const te = document.getElementById("language").value === "te";
+    const result = document.getElementById("organicResult");
+
+    const suggestions = {
+        vermicompost: {
+            en: "Vermicompost is made with the help of earthworms. It adds organic matter and supports soil health.",
+            te: "వానపాముల సహాయంతో తయారయ్యే వర్మీ కంపోస్టు నేలలో సేంద్రియ పదార్థాన్ని పెంచి నేల ఆరోగ్యానికి సహాయపడుతుంది."
+        },
+        compost: {
+            en: "Compost is made from decomposed plant and kitchen waste. It improves soil structure and adds organic matter.",
+            te: "మొక్కల వ్యర్థాలు మరియు వంటగది వ్యర్థాలు కుళ్లడం ద్వారా కంపోస్టు తయారవుతుంది. ఇది నేల నిర్మాణాన్ని మెరుగుపరుస్తుంది."
+        },
+        fym: {
+            en: "Farmyard manure is prepared from animal dung and bedding materials. It adds organic matter to the soil.",
+            te: "పశువుల పేడ మరియు పశువుల పాకలోని పదార్థాలతో తయారయ్యే ఎరువు నేలలో సేంద్రియ పదార్థాన్ని పెంచుతుంది."
+        },
+        neem: {
+            en: "Neem cake is a by-product of neem seed processing. It is used as an organic soil amendment.",
+            te: "వేప గింజల నుండి నూనె తీసిన తర్వాత మిగిలే పదార్థాన్ని వేప పిండి అంటారు. దీనిని సేంద్రియ నేల మెరుగుదల కోసం ఉపయోగిస్తారు."
+        },
+        green: {
+            en: "Green manure crops are grown and incorporated into the soil. They add organic matter and can improve soil fertility.",
+            te: "పచ్చిరొట్ట ఎరువు పంటలను పెంచి నేలలో కలపడం ద్వారా సేంద్రియ పదార్థం పెరుగుతుంది మరియు నేల సారవంతం మెరుగుపడుతుంది."
+        }
+    };
+
+    if (!type) {
+        result.innerHTML = "";
+        return;
+    }
+
+    const item = suggestions[type];
+
+    result.innerHTML = `
+        <h3>${te ? "🌿 సేంద్రియ ఎరువు సమాచారం" : "🌿 Organic Fertilizer Information"}</h3>
+        <p>${te ? item.te : item.en}</p>
+    `;
 }
