@@ -633,3 +633,33 @@ function showOrganicSuggestion() {
         <p>${te ? item.te : item.en}</p>
     `;
 }
+function showCropCalendar() {
+    const crop = document.getElementById("calendarCrop").value;
+    const te = document.getElementById("language").value === "te";
+    const result = document.getElementById("calendarResult");
+
+    if (!crop) {
+        result.innerHTML = "";
+        return;
+    }
+
+    if (crop === "Rice") {
+        result.innerHTML = te
+            ? `<h3>వరి పంట క్యాలెండర్</h3>
+               <p><b>ఖరీఫ్:</b> విత్తడం: మే–జూన్ | కోత: నవంబర్–డిసెంబర్</p>
+               <p><b>రబీ:</b> విత్తడం: నవంబర్–డిసెంబర్ | కోత: మార్చి–ఏప్రిల్</p>
+               <p><b>వేసవి:</b> విత్తడం: మార్చి–ఏప్రిల్</p>`
+            : `<h3>Rice Crop Calendar</h3>
+               <p><b>Kharif:</b> Sowing: May–June | Harvest: November–December</p>
+               <p><b>Rabi:</b> Sowing: November–December | Harvest: March–April</p>
+               <p><b>Summer:</b> Sowing: March–April</p>`;
+
+        result.innerHTML += te
+            ? "<p>గమనిక: జిల్లాను బట్టి పంట కాలాలు మారవచ్చు.</p>"
+            : "<p>Note: Crop timings may vary by district.</p>";
+    } else {
+        result.innerText = te
+            ? "ఈ పంటకు సమయాల సమాచారం ఇంకా అందుబాటులో లేదు."
+            : "Timing information for this crop is not available yet.";
+    }
+}
