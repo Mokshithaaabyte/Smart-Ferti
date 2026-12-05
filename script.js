@@ -241,6 +241,7 @@ const teluguCrops = {
     };
 
     recognition.start();
+    console.log("Microphone started");
 }
 function previewCropImage(event) {
     const file = event.target.files[0];
