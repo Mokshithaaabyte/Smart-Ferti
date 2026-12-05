@@ -255,3 +255,49 @@ button:hover {
     margin-top: 0;
     padding: 12px 18px;
 }
+.calculator-container {
+    background: #ffffff;
+    padding: 20px;
+    margin: 25px auto;
+    max-width: 500px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+}
+
+.calculator-container h2 {
+    text-align: center;
+    color: #2e7d32;
+}
+
+.calculator-container label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.calculator-container input,
+.calculator-container select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.calculator-container button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#costResult {
+    text-align: center;
+    color: #2e7d32;
+    margin-top: 18px;
+}
