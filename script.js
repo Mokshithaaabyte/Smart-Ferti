@@ -532,6 +532,7 @@ function startChatMic() {
     recognition.onresult = function(event) {
         document.getElementById("chatInput").value =
             event.results[0][0].transcript;
+        sendMessage();
     };
 
     recognition.onerror = function() {
