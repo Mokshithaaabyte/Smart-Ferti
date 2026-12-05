@@ -147,6 +147,32 @@
 <button onclick="startChatMic()">🎤</button>
 <button onclick="sendMessage()">Send</button>
     </div>
+</div
+    <!-- Fertilizer Cost Calculator -->
+<div class="calculator-container">
+
+    <h2 id="costTitle">🧮 Fertilizer Cost Calculator</h2>
+
+    <label id="fertilizerLabel">Fertilizer Name:</label>
+    <select id="fertilizerName">
+        <option value="Urea">Urea / యూరియా</option>
+        <option value="DAP">DAP / డీఏపీ</option>
+        <option value="MOP">MOP / పొటాష్</option>
+        <option value="Organic">Organic Manure / సేంద్రియ ఎరువు</option>
+    </select>
+
+    <label id="quantityLabel">Quantity (kg):</label>
+    <input type="number" id="fertilizerQuantity" placeholder="Enter quantity">
+
+    <label id="priceLabel">Price per kg (₹):</label>
+    <input type="number" id="fertilizerPrice" placeholder="Enter price">
+
+    <button onclick="calculateCost()" id="calculateButton">
+        Calculate Cost
+    </button>
+
+    <h3 id="costResult"></h3>
+
 </div>
 </body>
 </html>
