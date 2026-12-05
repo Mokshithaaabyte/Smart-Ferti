@@ -525,7 +525,8 @@ function startChatMic() {
 
     const language = document.getElementById("language").value;
 
-    recognition.lang = language === "te" ? "te-IN" : "en-IN";
+recognition.lang = language === "te" ? "te-IN" : "en-IN";
+recognition.maxAlternatives = 3;
     recognition.continuous = false;
     recognition.interimResults = false;
 
