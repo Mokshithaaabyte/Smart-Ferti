@@ -143,6 +143,11 @@ function changeLanguage() {
         document.getElementById("phLabel").innerText = "నేల pH:";
         document.getElementById("locationLabel").innerText = "మీ ప్రాంతం నమోదు చేయండి:";
         document.getElementById("recommendButton").innerText = "సిఫార్సు పొందండి";
+        document.getElementById("costTitle").innerText = "🧮 ఎరువుల ఖర్చు కాలిక్యులేటర్";
+document.getElementById("fertilizerLabel").innerText = "ఎరువు పేరు:";
+document.getElementById("quantityLabel").innerText = "పరిమాణం (కిలోలు):";
+document.getElementById("priceLabel").innerText = "కిలోకు ధర (₹):";
+document.getElementById("calculateButton").innerText = "ఖర్చు లెక్కించండి";
     } else {
         document.getElementById("title").innerText = "Smart Fertilizer Recommendation System";
         document.getElementById("description").innerText = "Get suitable fertilizer recommendations for your crops.";
@@ -153,6 +158,11 @@ function changeLanguage() {
         document.getElementById("phLabel").innerText = "Soil pH:";
         document.getElementById("locationLabel").innerText = "Enter Your Location:";
         document.getElementById("recommendButton").innerText = "Get Recommendation";
+        document.getElementById("costTitle").innerText = "🧮 Fertilizer Cost Calculator";
+document.getElementById("fertilizerLabel").innerText = "Fertilizer Name:";
+document.getElementById("quantityLabel").innerText = "Quantity (kg):";
+document.getElementById("priceLabel").innerText = "Price per kg (₹):";
+document.getElementById("calculateButton").innerText = "Calculate Cost";
     }
 }
 document.getElementById("language").addEventListener("change", changeLanguage);
