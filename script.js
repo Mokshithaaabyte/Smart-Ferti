@@ -515,6 +515,7 @@ function startChatMic() {
         window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if (!SpeechRecognition) {
+        alert("Speech recognition is not supported!");
         alert("Voice input is not supported in this browser.");
         return;
     }
