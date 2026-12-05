@@ -509,3 +509,31 @@ if (question.includes("vermicompost")) {
     input.value = "";
     messages.scrollTop = messages.scrollHeight;
 }
+function startChatMic() {
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Voice input is not supported in this browser.");
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    const language = document.getElementById("language").value;
+
+    recognition.lang = language === "te" ? "te-IN" : "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onresult = function(event) {
+        document.getElementById("chatInput").value =
+            event.results[0][0].transcript;
+    };
+
+    recognition.onerror = function() {
+        alert("Microphone error. Please try again.");
+    };
+
+    recognition.start();
+}
