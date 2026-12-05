@@ -324,7 +324,7 @@ function sendMessage() {
 
     const topics = [
         {
-keys: ["nitrogen", "n", "నైట్రోజన్", "నత్రజని"],
+keys: ["nitrogen", "నైట్రోజన్", "నత్రజని"],
     en: "Nitrogen helps plants grow leaves and stems. It is important for healthy plant growth.",
     te: "నత్రజని మొక్కల ఆకులు మరియు కాండం పెరుగుదలకు సహాయపడుతుంది."
 },
@@ -484,17 +484,22 @@ keys: ["nitrogen", "n", "నైట్రోజన్", "నత్రజని"],
             te: "పొద్దుతిరుగుడు పంటకు ఆరోగ్యకరమైన పెరుగుదల కోసం తగిన సూర్యకాంతి మరియు నేల తేమ అవసరం."
         }
     ];
-    if (question.includes("nitrogen")) {
-    question;
-}
 
-if (question.includes("vermicompost")) {
-    question;
-}
 
-    const match = topics.find(topic =>
-        topic.keys.some(key => question.includes(key))
-    );
+const normalizedQuestion = question.replace(/\s+/g, "");
+
+let match = topics.find(topic =>
+    topic.keys.some(key =>
+        normalizedQuestion.includes(key.replace(/\s+/g, ""))
+    )
+);
+
+if (!match && (
+    question.includes("నైట్రో") ||
+    question.includes("నత్ర")
+)) {
+    match = topics[0];
+}
 
     let answer = match
         ? (te ? match.te : match.en)
