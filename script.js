@@ -329,7 +329,7 @@ keys: ["nitrogen", "నైట్రోజన్", "నత్రజని"],
     te: "నత్రజని మొక్కల ఆకులు మరియు కాండం పెరుగుదలకు సహాయపడుతుంది."
 },
 {
-    keys: ["vermicompost", "vermi compost"],
+keys: ["vermicompost", "వర్మీ కంపోస్టు"],
     en: "Vermicompost is organic manure prepared using earthworms. It improves soil health.",
     te: "వానపాముల సహాయంతో తయారయ్యే సేంద్రియ ఎరువును వర్మీ కంపోస్టు అంటారు."
 },
