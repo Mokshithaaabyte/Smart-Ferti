@@ -137,9 +137,9 @@ function changeLanguage() {
         document.getElementById("title").innerText = "స్మార్ట్ ఎరువుల సిఫార్సు వ్యవస్థ";
         document.getElementById("description").innerText = "మీ పంటలకు సరైన ఎరువుల సూచనలు పొందండి.";
         document.getElementById("cropLabel").innerText = "పంట పేరు నమోదు చేయండి:";
-        document.getElementById("nitrogenLabel").innerText = "నత్రజని (N):";
-        document.getElementById("phosphorusLabel").innerText = "భాస్వరం (P):";
-        document.getElementById("potassiumLabel").innerText = "పొటాషియం (K):";
+document.getElementById("nitrogenLabel").innerText = "నత్రజని (N) - kg/ha:";
+document.getElementById("phosphorusLabel").innerText = "భాస్వరం (P) - kg/ha:";
+document.getElementById("potassiumLabel").innerText = "పొటాషియం (K) - kg/ha:";
         document.getElementById("phLabel").innerText = "నేల pH:";
         document.getElementById("locationLabel").innerText = "మీ ప్రాంతం నమోదు చేయండి:";
         document.getElementById("recommendButton").innerText = "సిఫార్సు పొందండి";
