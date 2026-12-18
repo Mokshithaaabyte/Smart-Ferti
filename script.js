@@ -63,7 +63,7 @@ area <= 0 || ph < 0 || ph > 14
         <p>${te ? "నేల pH:" : "Soil pH:"} ${ph}</p>
         <p>${te ? "సేంద్రీయ కర్బనం (OC):" : "Organic Carbon (OC):"} ${organicCarbon}%</p>
 
-        <p>${te ? "భూమి విస్తీర్ణం:" : "Land Area:"} ${area} ${te ? "ఎకరాలు" : "acres"}</p
+<p>${te ? "భూమి విస్తీర్ణం:" : "Land Area:"} ${area} ${te ? "ఎకరాలు" : "acres"}</p>
         <p>${te ? "ప్రాంతం:" : "District / Location:"} ${location}</p>
 
 
