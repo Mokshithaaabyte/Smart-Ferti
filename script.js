@@ -43,6 +43,7 @@ area <= 0 || ph < 0 || ph > 14) {
 
         <div class="nutrient-card">
             <h3>${te ? "నత్రజని (N)" : "Nitrogen (N)"}</h3>
+<p>${nitrogen < 280 ? "Low" : nitrogen <= 560 ? "Medium" : "High"}</p>
 <p>${nitrogen} kg/ha</p>
         </div>
 
