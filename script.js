@@ -28,9 +28,6 @@ area <= 0 || ph < 0 || ph > 14
     }
 
 
-    const low = te ? "తక్కువ" : "Low";
-    const medium = te ? "మధ్యస్థం" : "Medium";
-    const high = te ? "ఎక్కువ" : "High";
 
     const soilType = ph < 6.5
         ? (te ? "ఆమ్ల నేల" : "Acidic")
