@@ -79,7 +79,8 @@ const remainingK = Math.max(0, totalTargetK - potassium);
         <p>${te ? "నేల pH:" : "Soil pH:"} ${ph}</p>
         <p>${te ? "సేంద్రీయ కర్బనం (OC):" : "Organic Carbon (OC):"} ${organicCarbon}%</p>
 
-        <p>${te ? "భూమి విస్తీర్ణం:" : "Land Area:"} ${area} ${te ? "ఎకరాలు" : "acres"}</p>
+        <p>${te ? "భూమి విస్తీర్ణం:" : "Land Area:"} ${area} ${te ? "ఎకరాలు" : "acres"}</p
+        <p>${te ? "ప్రాంతం:" : "District / Location:"} ${location}</p>
 
 <h3>${te ? "ఎరువుల లెక్కింపు" : "Fertilizer Calculation"}</h3>
 
