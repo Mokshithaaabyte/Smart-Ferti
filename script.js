@@ -174,6 +174,7 @@ document.getElementById("calendarCrop").options[0].text = "పంటను ఎ�
         document.getElementById("nitrogenLabel").innerText = "Nitrogen (N):";
         document.getElementById("phosphorusLabel").innerText = "Phosphorus (P):";
         document.getElementById("potassiumLabel").innerText = "Potassium (K):";
+        document.getElementById("organicCarbonLabel").innerText = "Organic Carbon (OC) - %:";
         document.getElementById("phLabel").innerText = "Soil pH:";
         document.getElementById("locationLabel").innerText = "Enter Your Location:";
         document.getElementById("recommendButton").innerText = "Get Recommendation";
