@@ -3,7 +3,7 @@ function recommend() {
     const nitrogen = Number(document.getElementById("nitrogen").value);
     const phosphorus = Number(document.getElementById("phosphorus").value);
     const potassium = Number(document.getElementById("potassium").value);
-    const organicCarbon = Number(document.getElementById("organicCarbon").value);
+const organicCarbon = parseFloat(document.getElementById("organicCarbon").value);
     const ph = Number(document.getElementById("ph").value);
     const area = Number(document.getElementById("area").value);
     const location = document.getElementById("location").value.trim();
