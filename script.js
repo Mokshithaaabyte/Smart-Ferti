@@ -48,14 +48,15 @@ area <= 0 || ph < 0 || ph > 14
 
         <div class="nutrient-card">
             <h3>${te ? "భాస్వరం (P)" : "Phosphorus (P)"}</h3>
-            <p>${phosphorus < 40 ? low : phosphorus <= 80 ? medium : high}</p>
+
             <p>${phosphorus} kg/ha</p>
         </div>
 
         <div class="nutrient-card">
             <h3>${te ? "పొటాషియం (K)" : "Potassium (K)"}</h3>
-            <p>${potassium < 40 ? low : potassium <= 80 ? medium : high}</p>
 
+
+            
     <p>${potassium} kg/ha</p>
         </div>
 
