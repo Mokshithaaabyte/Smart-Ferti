@@ -59,6 +59,7 @@ const remainingK = Math.max(0, totalTargetK - potassium);
         <h2>${te ? "🌱 నేల ఆరోగ్య డాష్‌బోర్డ్" : "🌱 Soil Health Dashboard"}</h2>
 
         <h3>${te ? "పంట:" : "Crop:"} ${crop}</h3>
+        <p>${te ? "పంట కాలం:" : "Season:"} ${document.getElementById("season").value}</p>
 
         <div class="nutrient-card">
             <h3>${te ? "నత్రజని (N)" : "Nitrogen (N)"}</h3>
