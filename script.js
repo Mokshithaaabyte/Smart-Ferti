@@ -50,7 +50,8 @@ area <= 0 || ph < 0 || ph > 14) {
         <div class="nutrient-card">
             <h3>${te ? "భాస్వరం (P)" : "Phosphorus (P)"}</h3>
 
-            <p>${phosphorus} kg/ha</p>
+<p>${phosphorus < 10 ? "Low" : phosphorus <= 25 ? "Medium" : "High"}</p>
+<p>${phosphorus} kg/ha</p>
         </div>
 
         <div class="nutrient-card">
