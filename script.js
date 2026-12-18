@@ -24,6 +24,7 @@ const targets = {
         document.getElementById("nitrogen").value === "" ||
         document.getElementById("phosphorus").value === "" ||
         document.getElementById("potassium").value === "" ||
+        document.getElementById("organicCarbon").value === "" ||
         document.getElementById("ph").value === "" ||
         document.getElementById("area").value === "" ||
         area <= 0 || ph < 0 || ph > 14) {
