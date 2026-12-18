@@ -59,7 +59,8 @@ area <= 0 || ph < 0 || ph > 14) {
 
 
             
-    <p>${potassium} kg/ha</p>
+<p>${potassium < 120 ? "Low" : potassium <= 280 ? "Medium" : "High"}</p>
+<p>${potassium} kg/ha</p>
         </div>
 
         <p>${te ? "నేల pH:" : "Soil pH:"} ${ph}</p>
