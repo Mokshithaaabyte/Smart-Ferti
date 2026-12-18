@@ -10,14 +10,6 @@ function recommend() {
     const language = document.getElementById("language").value;
     const te = language === "te";
 
-const targets = {
-    Rice: { n: 44, p: 22, k: 22 },
-    Maize: { n: 54, p: 27, k: 20 },
-    Groundnut: { n: 9, p: 18, k: 18 },
-    Cotton: { n: 44, p: 22, k: 22 },
-    Chilli: { n: 70, p: 28, k: 28 },
-    Tomato: { n: 50, p: 28, k: 32 }
-};
 
 
     if (!crop ||
@@ -34,17 +26,7 @@ area <= 0 || ph < 0 || ph > 14
             "Please enter all details correctly.");
         return;
     }
-if (!targets[crop]) {
-    alert("Fertilizer data is not available for this crop yet.");
-    return;
-}
-const totalTargetN = targets[crop].n * area;
-const totalTargetP = targets[crop].p * area;
-const totalTargetK = targets[crop].k * area;
 
-const remainingN = Math.max(0, totalTargetN - nitrogen);
-const remainingP = Math.max(0, totalTargetP - phosphorus);
-const remainingK = Math.max(0, totalTargetK - potassium);
 
     const low = te ? "తక్కువ" : "Low";
     const medium = te ? "మధ్యస్థం" : "Medium";
@@ -64,7 +46,7 @@ const remainingK = Math.max(0, totalTargetK - potassium);
 
         <div class="nutrient-card">
             <h3>${te ? "నత్రజని (N)" : "Nitrogen (N)"}</h3>
-            <p>${nitrogen < 40 ? low : nitrogen <= 80 ? medium : high}</p>
+<p>${nitrogen} kg/ha</p>
         </div>
 
         <div class="nutrient-card">
@@ -83,16 +65,8 @@ const remainingK = Math.max(0, totalTargetK - potassium);
         <p>${te ? "భూమి విస్తీర్ణం:" : "Land Area:"} ${area} ${te ? "ఎకరాలు" : "acres"}</p
         <p>${te ? "ప్రాంతం:" : "District / Location:"} ${location}</p>
 
-<h3>${te ? "ఎరువుల లెక్కింపు" : "Fertilizer Calculation"}</h3>
 
-<p>${te ? "లక్ష్య నత్రజని:" : "Target Nitrogen:"} ${totalTargetN.toFixed(2)} kg</p>
-<p>${te ? "అదనపు నత్రజని అవసరం:" : "Additional Nitrogen Required:"} ${remainingN.toFixed(2)} kg</p>
 
-<p>${te ? "లక్ష్య భాస్వరం:" : "Target Phosphorus:"} ${totalTargetP.toFixed(2)} kg</p>
-<p>${te ? "అదనపు భాస్వరం అవసరం:" : "Additional Phosphorus Required:"} ${remainingP.toFixed(2)} kg</p>
-
-<p>${te ? "లక్ష్య పొటాషియం:" : "Target Potassium:"} ${totalTargetK.toFixed(2)} kg</p>
-<p>${te ? "అదనపు పొటాషియం అవసరం:" : "Additional Potassium Required:"} ${remainingK.toFixed(2)} kg</p>
         <p>${te ? "నేల రకం:" : "Soil Type:"} ${soilType}</p>
 
         <p>${te
