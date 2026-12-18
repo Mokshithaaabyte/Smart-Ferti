@@ -21,7 +21,7 @@ document.getElementById("ph").value === "" ||
 document.getElementById("area").value === "" ||
 document.getElementById("season").value === "" ||
         document.getElementById("location").value.trim() === "" ||
-area <= 0 || ph < 0 || ph > 14
+area <= 0 || ph < 0 || ph > 14) {
         alert(te ? "దయచేసి అన్ని వివరాలను సరిగ్గా నమోదు చేయండి." :
             "Please enter all details correctly.");
         return;
