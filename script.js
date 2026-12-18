@@ -143,6 +143,7 @@ function changeLanguage() {
 document.getElementById("nitrogenLabel").innerText = "నత్రజని (N) - kg/ha:";
 document.getElementById("phosphorusLabel").innerText = "భాస్వరం (P) - kg/ha:";
 document.getElementById("potassiumLabel").innerText = "పొటాషియం (K) - kg/ha:";
+        document.getElementById("organicCarbonLabel").innerText = "సేంద్రీయ కర్బనం (OC) - %:";
         document.getElementById("phLabel").innerText = "నేల pH:";
         document.getElementById("locationLabel").innerText = "మీ ప్రాంతం నమోదు చేయండి:";
         document.getElementById("seasonLabel").innerText = "పంట కాలాన్ని ఎంచుకోండి:";
