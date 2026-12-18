@@ -6,7 +6,7 @@ function recommend() {
     const organicCarbon = Number(document.getElementById("organicCarbon").value);
     const ph = Number(document.getElementById("ph").value);
     const area = Number(document.getElementById("area").value);
-
+    const location = document.getElementById("location").value.trim();
     const language = document.getElementById("language").value;
     const te = language === "te";
 
