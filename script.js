@@ -672,44 +672,177 @@ function showCropCalendar() {
     const te = document.getElementById("language").value === "te";
     const result = document.getElementById("calendarResult");
 
-    if (!crop) {
-        result.innerHTML = "";
-        return;
-    }
-
-    if (!dateValue) {
-        result.innerHTML = te
-            ? "దయచేసి విత్తే / నాటే తేదీని ఎంచుకోండి."
-            : "Please select the sowing / planting date.";
-        return;
-    }
-
-    if (crop === "Rice") {
-        const sowingDate = new Date(dateValue + "T00:00:00");
-
-        const harvestDate = new Date(sowingDate);
-        harvestDate.setDate(harvestDate.getDate() + 120);
-
-        const formatDate = (date) =>
-            date.toLocaleDateString(
-                te ? "te-IN" : "en-IN",
-                { day: "numeric", month: "long", year: "numeric" }
-            );
-
-        result.innerHTML = te
-            ? `<h3>వరి పంట క్యాలెండర్</h3>
-               <p><b>విత్తే తేదీ:</b> ${formatDate(sowingDate)}</p>
-               <p><b>అంచనా కోత తేదీ:</b> ${formatDate(harvestDate)}</p>
-               <p>గమనిక: 120 రోజులు ఒక ఉదాహరణ అంచనా మాత్రమే. రకం మరియు స్థానిక పరిస్థితులను బట్టి మారవచ్చు.</p>`
-            : `<h3>Rice Crop Calendar</h3>
-               <p><b>Sowing Date:</b> ${formatDate(sowingDate)}</p>
-               <p><b>Estimated Harvest Date:</b> ${formatDate(harvestDate)}</p>
-               <p>Note: 120 days is an illustrative estimate. Actual duration varies by variety and local conditions.</p>`;
-    } else {
+    if (!crop || !dateValue) {
         result.innerText = te
-            ? "ఈ పంటకు సమయాల సమాచారం ఇంకా అందుబాటులో లేదు."
-            : "Timing information for this crop is not available yet.";
+            ? "దయచేసి పంట మరియు విత్తే తేదీని ఎంచుకోండి."
+            : "Please select a crop and sowing date.";
+        return;
     }
+
+    if (crop !== "Rice") {
+        result.innerText = te
+            ? "ఈ పంటకు క్యాలెండర్ ఇంకా అందుబాటులో లేదు."
+            : "Calendar information for this crop is not available yet.";
+        return;
+    }
+
+    const sowingDate = new Date(dateValue + "T00:00:00");
+
+    const schedule = [
+        { day: 0, en: "Sowing / planting and basal dose", te: "విత్తడం / నాటడం మరియు ప్రాథమిక ఎరువు వేయడం" },
+        { day: 15, en: "Check leaves for pests and diseases", te: "ఆకులను చీడపీడలు మరియు తెగుళ్ల కోసం పరిశీలించండి" },
+        { day: 30, en: "Check crop growth and nutrient needs", te: "పంట పెరుగుదల మరియు పోషక అవసరాలను పరిశీలించండి" },
+        { day: 45, en: "Check leaves for pests and diseases", te: "ఆకులను చీడపీడలు మరియు తెగుళ్ల కోసం పరిశీలించండి" },
+        { day: 60, en: "Check crop growth and nutrient needs", te: "పంట పెరుగుదల మరియు పోషక అవసరాలను పరిశీలించండి" },
+        { day: 75, en: "Monitor crop maturity", te: "పంట పరిపక్వతను గమనించండి" },
+        { day: 85, en: "Illustrative harvest date", te: "ఉదాహరణ కోత తేదీ" }
+    ];
+
+    const formatDate = (days) => {
+        const date = new Date(sowingDate);
+        date.setDate(date.getDate() + days);
+
+        return date.toLocaleDateString(
+            te ? "te-IN" : "en-IN",
+            { day: "numeric", month: "short", year: "numeric" }
+        );
+    };
+
+    result.innerHTML = `
+        <h2>${te ? "వరి పంట క్యాలెండర్" : "Rice Crop Calendar"}</h2>
+
+        <table style="width:100%; border-collapse:collapse; text-align:left;">
+            <tr>
+                <th style="padding:10px;">${te ? "తేదీ" : "Date"}</th>
+                <th style="padding:10px;">${te ? "రోజు" : "Day"}</th>
+                <th style="padding:10px;">${te ? "చేయవలసిన పని" : "What to do"}</th>
+            </tr>
+
+            ${schedule.map(item => `
+                <tr>
+                    <td style="padding:10px; border-top:1px solid #999;">
+                        ${formatDate(item.day)}
+                    </td>
+                    <td style="padding:10px; border-top:1px solid #999;">
+                        ${item.day}
+                    </td>
+                    <td style="padding:10px; border-top:1px solid #999;">
+                        ${te ? item.te : item.en}
+                    </td>
+                </tr>
+            `).join("")}
+        </table>
+
+        <p style="margin-top:15px;">
+            ${te
+                ? "గమనిక: ఇవి ఉదాహరణ తేదీలు మాత్రమే. పంట రకం మరియు స్థానిక పరిస్థితులను బట్టి మారవచ్చు."
+                : "Note: These are illustrative dates only. Actual crop stages vary by variety and local conditions."}
+        </p>
+    `;
+}
+}    const file = this.files[0];
+
+    if (file) {
+        const preview = document.getElementById("soilCardPreview");
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+});
+async function readSoilCard() {
+    const file = document.getElementById("soilCardInput").files[0];
+    const result = document.getElementById("ocrResult");
+
+    if (!file) {
+        alert("Please upload a Soil Health Card first.");
+        return;
+    }
+
+    result.textContent = "Reading Soil Health Card...";
+
+    try {
+        const worker = await Tesseract.createWorker("eng");
+        const { data: { text } } = await worker.recognize(file);
+        console.log("OCR Extracted Text:", text);
+        await worker.terminate();
+
+        const numbers = text.match(/\d+(?:\.\d+)?\s*kg\/ha/gi);
+
+        if (!numbers || numbers.length < 3) {
+            result.textContent =
+                "Could not identify all nutrient values. Please try a clearer image.";
+            return;
+        }
+
+        const n = parseFloat(numbers[0]);
+        const p = parseFloat(numbers[1]);
+        const k = parseFloat(numbers[2]);
+
+        const valuesLine = text.match(
+            /\d+(?:\.\d+)?\s*kg\/ha.*$/im
+        );
+
+        if (!valuesLine) {
+            result.textContent = "Please check the uploaded card.";
+            return;
+        }
+
+        const remaining = valuesLine[0]
+            .replace(/kg\/ha/gi, "")
+            .match(/\d+(?:\.\d+)?/g);
+
+        if (!remaining || remaining.length < 5) {
+            result.textContent =
+                "Could not identify pH and Organic Carbon. Please enter them manually.";
+            return;
+        }
+let ph = Number(remaining[3]);
+let organicCarbon = Number(remaining[4]);        // Correct missing decimal points from OCR
+if (ph > 14 && ph <= 140) {
+    ph = ph / 10;
+}
+
+if (organicCarbon >= 10 && organicCarbon <= 100) {
+    organicCarbon = organicCarbon / 100;
+}
+
+if (document.getElementById("nitrogen").value === "")
+    document.getElementById("nitrogen").value = n;
+
+if (document.getElementById("phosphorus").value === "")
+    document.getElementById("phosphorus").value = p;
+
+if (document.getElementById("potassium").value === "")
+    document.getElementById("potassium").value = k;
+
+if (document.getElementById("ph").value === "")
+    document.getElementById("ph").value = ph;
+
+if (document.getElementById("organicCarbon").value === "")
+    document.getElementById("organicCarbon").value = organicCarbon;
+        result.textContent =
+            "Values extracted. Please verify all five values before submitting.";
+
+    } catch (error) {
+        result.textContent = "OCR failed. Please try another image.";
+        console.error(error);
+    }
+}
+function showSoilCrops() {
+
+    const soilType = document.getElementById("soilTypeSelect").value;
+    const language = document.getElementById("language").value;
+    const result = document.getElementById("soilCropResult");
+
+    if (soilType === "") {
+        result.innerHTML = language === "te"
+            ? "దయచేసి నేల రకాన్ని ఎంచుకోండి."
+            : "Please select a soil type.";
+        return;
+    }
+
+    const crops = {
+        sandy: {
+            en: "Groundnut, Watermelon, Carrot, Millets",
 }    const file = this.files[0];
 
     if (file) {
