@@ -64,8 +64,11 @@ area <= 0 || ph < 0 || ph > 14) {
         </div>
 
         <p>${te ? "నేల pH:" : "Soil pH:"} ${ph}</p>
-<p>${te ? "సేంద్రీయ కర్బనం (OC):" : "Organic Carbon (OC):"} ${organicCarbon}%</p>
-<p>${organicCarbon < 0.5 ? "Low" : organicCarbon <= 0.75 ? "Medium" : "High"}</p>
+<div class="nutrient-card">
+    <h3>${te ? "సేంద్రీయ కర్బనం (OC)" : "Organic Carbon (OC)"}</h3>
+    <p>${organicCarbon < 0.5 ? "Low" : organicCarbon <= 0.75 ? "Medium" : "High"}</p>
+    <p>${organicCarbon}%</p>
+</div>
 <p>${te ? "భూమి విస్తీర్ణం:" : "Land Area:"} ${area} ${te ? "ఎకరాలు" : "acres"}</p>
         <p>${te ? "ప్రాంతం:" : "District / Location:"} ${location}</p>
 
