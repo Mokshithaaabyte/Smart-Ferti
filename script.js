@@ -684,20 +684,58 @@ async function readSoilCard() {
         return;
     }
 
-    result.innerHTML = "Reading Soil Health Card... Please wait.";
+    result.textContent = "Reading Soil Health Card...";
 
     try {
         const worker = await Tesseract.createWorker("eng");
         const { data: { text } } = await worker.recognize(file);
-
         await worker.terminate();
 
-        result.innerHTML = `
-            <h3>Extracted Text</h3>
-            <pre>${text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
-        `;
+        const numbers = text.match(/\d+(?:\.\d+)?\s*kg\/ha/gi);
+
+        if (!numbers || numbers.length < 3) {
+            result.textContent =
+                "Could not identify all nutrient values. Please try a clearer image.";
+            return;
+        }
+
+        const n = parseFloat(numbers[0]);
+        const p = parseFloat(numbers[1]);
+        const k = parseFloat(numbers[2]);
+
+        const valuesLine = text.match(
+            /\d+(?:\.\d+)?\s*kg\/ha.*$/im
+        );
+
+        if (!valuesLine) {
+            result.textContent = "Please check the uploaded card.";
+            return;
+        }
+
+        const remaining = valuesLine[0]
+            .replace(/kg\/ha/gi, "")
+            .match(/\d+(?:\.\d+)?/g);
+
+        if (!remaining || remaining.length < 5) {
+            result.textContent =
+                "Could not identify pH and Organic Carbon. Please enter them manually.";
+            return;
+        }
+
+        const ph = Number(remaining[3]);
+        const organicCarbon = Number(remaining[4]);
+
+        document.getElementById("nitrogen").value = n;
+        document.getElementById("phosphorus").value = p;
+        document.getElementById("potassium").value = k;
+        document.getElementById("ph").value = ph;
+        document.getElementById("organicCarbon").value = organicCarbon;
+
+        result.textContent =
+            "Values extracted. Please verify all five values before submitting.";
+
     } catch (error) {
-        result.textContent = "Could not read the card. Please try another image.";
+        result.textContent = "OCR failed. Please try another image.";
         console.error(error);
     }
 }
