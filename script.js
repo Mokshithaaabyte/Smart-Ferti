@@ -689,6 +689,7 @@ async function readSoilCard() {
     try {
         const worker = await Tesseract.createWorker("eng");
         const { data: { text } } = await worker.recognize(file);
+        console.log("OCR Extracted Text:", text);
         await worker.terminate();
 
         const numbers = text.match(/\d+(?:\.\d+)?\s*kg\/ha/gi);
