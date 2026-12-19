@@ -369,3 +369,11 @@ button:hover {
     padding: 12px;
     line-height: 1.6;
 }
+.status-medium {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    display: inline-block;
+}
