@@ -666,3 +666,38 @@ function showCropCalendar() {
             : "Timing information for this crop is not available yet.";
     }
 }
+document.getElementById("soilCardInput").addEventListener("change", function () {
+    const file = this.files[0];
+
+    if (file) {
+        const preview = document.getElementById("soilCardPreview");
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    }
+});
+async function readSoilCard() {
+    const file = document.getElementById("soilCardInput").files[0];
+    const result = document.getElementById("ocrResult");
+
+    if (!file) {
+        alert("Please upload a Soil Health Card first.");
+        return;
+    }
+
+    result.innerHTML = "Reading Soil Health Card... Please wait.";
+
+    try {
+        const worker = await Tesseract.createWorker("eng");
+        const { data: { text } } = await worker.recognize(file);
+
+        await worker.terminate();
+
+        result.innerHTML = `
+            <h3>Extracted Text</h3>
+            <pre>${text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+        `;
+    } catch (error) {
+        result.textContent = "Could not read the card. Please try another image.";
+        console.error(error);
+    }
+}
