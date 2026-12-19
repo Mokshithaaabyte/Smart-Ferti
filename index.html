@@ -1,189 +1,247 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Smart Ferti</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <h1>🌱 <span data-i18n="title"></span></h1>
-    <p data-i18n="subtitle"></p>
-    <div class="lang-row">
-        <label for="language" data-i18n="langLabel"></label>
-        <select id="language">
-            <option value="en">English</option>
-            <option value="te">తెలుగు</option>
-        </select>
+    <h1>🌱 Smart Ferti</h1>
+    <p id="title">Smart Fertilizer Recommendation System</p>
+<p id="description">Get suitable fertilizer recommendations for your crops.</p>
+    <label>Select Language:</label>
+<select id="language">
+    <option value="en">English</option>
+    <option value="te">తెలుగు</option>
+</select>
+<p>Smart Fertilizer Recommendation System</p>
+<p>స్మార్ట్ ఎరువుల సిఫార్సు వ్యవస్థ</p>
+    <h2>Fertilizer Recommendation System</h2>
+
+    <p>Get suitable fertilizer recommendations
+    for your crops.</p>
+
+    <label id="cropLabel">Enter Crop Name:</label>
+    <select id="crop">
+    <option value="">Select Crop</option>
+    <option value="Rice">Rice</option>
+    <option value="Maize">Maize</option>
+    <option value="Groundnut">Groundnut</option>
+    <option value="Cotton">Cotton</option>
+    <option value="Chilli">Chilli</option>
+    <option value="Tomato">Tomato</option>
+    <option value="Wheat">Wheat</option>
+    <option value="Sugarcane">Sugarcane</option>
+    <option value="Potato">Potato</option>
+    <option value="Onion">Onion</option>
+    <option value="Brinjal">Brinjal</option>
+    <option value="Okra">Okra</option>
+    <option value="Soybean">Soybean</option>
+    <option value="Sunflower">Sunflower</option>
+    <option value="Mustard">Mustard</option>
+    <option value="Millet">Millet</option>
+    <option value="Sorghum">Sorghum</option>
+    <option value="Banana">Banana</option>
+    <option value="Mango">Mango</option>
+    <option value="Coconut">Coconut</option>
+    <option value="Turmeric">Turmeric</option>
+    <option value="Ginger">Ginger</option>
+    <option value="Papaya">Papaya</option>
+</select>
+
+    <button type="button" onclick="startVoiceInput('crop')">🎤 Speak Crop</button>
+
+    <label id="nitrogenLabel">Nitrogen (N)-kg/ha:</label>
+    <input type="number" id="nitrogen">
+    <label id="areaLabel">Land Area (in acres):</label>
+    <label id="seasonLabel">Select Season:</label>
+<select id="season">
+    <option value="">Select Season</option>
+    <option value="Kharif">Kharif</option>
+    <option value="Rabi">Rabi</option>
+</select>
+<input type="number" id="area" step="0.1" min="0">
+    
+
+    <label id="phosphorusLabel">Phosphorus (P)-kg/ha:</label>
+    <input type="number" id="phosphorus">
+
+    <label id="potassiumLabel">Potassium (K)-kg/ha:</label>
+    <input type="number" id="potassium">
+<label id="organicCarbonLabel">Organic Carbon (OC) - %:</label>
+<input type="number" id="organicCarbon" step="0.01" min="0">
+    <h3>📄 Upload Soil Health Card</h3>
+
+<input
+    type="file"
+    id="soilCardInput"
+    accept="image/*"
+>
+
+<img
+    id="soilCardPreview"
+    style="display:none; width:250px; margin-top:15px;"
+>
+    <button type="button" onclick="readSoilCard()">
+    📄 Extract Soil Values
+</button>
+
+<div id="ocrResult"></div>
+    <label id="phLabel">Soil pH:</label>
+    <input type="number" id="ph" step="0.1">
+    <div class="ph-scale">
+    <div class="ph-labels">
+        <span>Acidic</span>
+        <span>Near Neutral</span>
+        <span>Alkaline</span>
     </div>
-</header>
+    <div class="ph-bar">
+        <div id="phMarker"></div>
+    </div>
+    <p id="phStatus">Enter soil pH to see its level</p>
+        <p id="phAdvice">
+    Soil improvement advice will appear here.
+</p>
+</div>
+        
+    <label id="locationLabel">Enter Your Location:</label>
+<input type="text" id="location" placeholder="Example: Guntur">
 
-<main>
+    <button id="recommendButton" onclick="recommend()">Get Recommendation</button>
+    <button onclick="downloadReport()">Download Report</button>
 
-    <!-- 1. Soil Health Card input -->
-    <section class="container" aria-labelledby="h-card">
-        <h2 id="h-card" data-i18n="cardTitle"></h2>
+<div id="result"></div>
+        class="result-box">
+    <h2>🌱 Soil Health Dashboard</h2>
+    <p>Your soil analysis will appear here.</p>
+</div>
+   <section class="disease-scanner">
+    <h2>🌿 AI Crop Disease Scanner</h2>
 
-        <label for="soilCardInput" data-i18n="uploadCard"></label>
-        <input type="file" id="soilCardInput" accept="image/*">
-        <img id="soilCardPreview" alt="" style="display:none">
-        <button type="button" class="inline alt" onclick="readSoilCard()" data-i18n="extract"></button>
-        <p id="ocrResult" class="status" role="status" aria-live="polite"></p>
+    <p>Scan a crop leaf or upload a photo to check for possible diseases.</p>
 
-        <p class="divider"><span data-i18n="orType"></span></p>
+    <h3>📷 Scan with Camera</h3>
+    <input type="file" id="cameraInput"
+        accept="image/*" capture="environment">
 
-        <label for="crop" data-i18n="cropLabel"></label>
-        <select id="crop"></select>
-        <button type="button" class="inline alt" onclick="startVoiceInput('crop')" data-i18n="speakCrop"></button>
+    <h3>🖼️ Upload Crop Photo</h3>
+    <input type="file" id="uploadInput"
+        accept="image/*">
 
-        <label for="season" data-i18n="seasonLabel"></label>
-        <select id="season"></select>
+    <img id="cropPreview"
+        style="display:none; width:250px; margin-top:15px;">
 
-        <label for="area" data-i18n="areaLabel"></label>
-        <input type="number" id="area" step="any" min="0.1" inputmode="decimal" value="1">
+    <button type="button" onclick="analyzeCrop()">
+        🔍 Check Crop Disease
+    </button>
 
-        <div class="two-col">
-            <div><label for="nitrogen" data-i18n="N"></label><input type="number" id="nitrogen" step="any" inputmode="decimal"></div>
-            <div><label for="phosphorus" data-i18n="P"></label><input type="number" id="phosphorus" step="any" inputmode="decimal"></div>
-            <div><label for="potassium" data-i18n="K"></label><input type="number" id="potassium" step="any" inputmode="decimal"></div>
-            <div><label for="organicCarbon" data-i18n="OC"></label><input type="number" id="organicCarbon" step="0.01" min="0" inputmode="decimal"></div>
-        </div>
+    <div id="diseaseResult"></div>
+</section> 
 
-        <label for="ph" data-i18n="pH"></label>
-        <input type="number" id="ph" step="0.1" inputmode="decimal">
-        <div class="ph-scale">
-            <div class="ph-labels">
-                <span data-i18n="phLow"></span>
-                <span data-i18n="phMid"></span>
-                <span data-i18n="phHigh"></span>
-            </div>
-            <div class="ph-bar"><div id="phMarker"></div></div>
-            <p id="phStatus"></p>
-            <p id="phAdvice"></p>
-        </div>
-
-        <label for="location" data-i18n="locationLabel"></label>
-        <input type="text" id="location" data-ph="locationPh">
-
-        <p id="formError" class="err" role="alert"></p>
-
-        <button id="recommendButton" type="button" onclick="recommend()" data-i18n="getRec"></button>
-        <button type="button" class="alt" onclick="downloadReport()" data-i18n="download"></button>
-    </section>
-
-    <!-- 2. Result -->
-    <section class="container" aria-live="polite">
-        <div id="resultPlaceholder" class="empty">🌱</div>
-        <div id="result" class="result-box" hidden></div>
-    </section>
-
-    <!-- 3. Application schedule and reminders -->
-    <section class="container" aria-labelledby="h-sched">
-        <h2 id="h-sched" data-i18n="sched"></h2>
-        <label for="sowDate" data-i18n="sow"></label>
-        <input type="date" id="sowDate">
-        <button type="button" onclick="mkSched()" data-i18n="mk"></button>
-        <ul id="stages"></ul>
-        <div class="btn-row">
-            <button type="button" class="inline alt" onclick="askNotif()" data-i18n="enable"></button>
-            <button type="button" class="inline alt" onclick="testReminder()" data-i18n="test"></button>
-            <button type="button" class="inline alt" onclick="downloadIcs()" data-i18n="ics"></button>
-        </div>
-        <p class="note" data-i18n="schedNote"></p>
-    </section>
-
-    <!-- 4. Dealers map -->
-    <section class="container" aria-labelledby="h-dealers">
-        <h2 id="h-dealers" data-i18n="dealers"></h2>
-        <button type="button" class="inline alt" onclick="useMyLocation()" data-i18n="near"></button>
-        <div id="map" role="application" aria-label="Map"></div>
-        <ul id="dealerList"></ul>
-        <p class="note" data-i18n="sample"></p>
-    </section>
-
-    <!-- 5. Crop health check (symptom based) -->
-    <section class="container disease-scanner" aria-labelledby="h-health">
-        <h2 id="h-health" data-i18n="healthTitle"></h2>
-        <p data-i18n="healthLead"></p>
-
-        <label for="cameraInput" data-i18n="camera"></label>
-        <input type="file" id="cameraInput" accept="image/*" capture="environment">
-
-        <label for="uploadInput" data-i18n="uploadPhoto"></label>
-        <input type="file" id="uploadInput" accept="image/*">
-
-        <img id="cropPreview" alt="" style="display:none">
-
-        <label for="symptom" data-i18n="symptomLabel"></label>
-        <select id="symptom"></select>
-
-        <button type="button" onclick="analyzeCrop()" data-i18n="checkCauses"></button>
-        <div id="diseaseResult"></div>
-    </section>
-
-    <!-- 6. Tips -->
-    <section class="farmer-tips">
-        <h2 data-i18n="tipsTitle"></h2>
-        <ul id="tipsList"></ul>
-    </section>
-
-    <!-- 7. Chatbot -->
-    <section class="chatbot-container" aria-labelledby="h-chat">
-        <h2 id="h-chat" data-i18n="chatTitle"></h2>
-        <div id="chatMessages" role="log" aria-live="polite">
-            <p class="bot-message" id="chatGreeting"></p>
-        </div>
-        <div class="chat-input-area">
-            <input type="text" id="chatInput" data-ph="chatPh" aria-label="Chat">
-            <button type="button" onclick="startChatMic()" aria-label="Microphone">🎤</button>
-            <button type="button" onclick="sendMessage()" data-i18n="send"></button>
-        </div>
-    </section>
-
-    <!-- 8. Cost calculator -->
-    <section class="calculator-container" aria-labelledby="costTitle">
-        <h2 id="costTitle" data-i18n="costTitle"></h2>
-        <label for="fertilizerName" data-i18n="fertName"></label>
-        <select id="fertilizerName"></select>
-
-        <label for="fertilizerQuantity" data-i18n="qtyLabel"></label>
-        <input type="number" id="fertilizerQuantity" step="any" min="0" data-ph="qtyPh">
-        <p id="costHint" class="note"></p>
-
-        <label for="fertilizerPrice" data-i18n="priceLabel"></label>
-        <input type="number" id="fertilizerPrice" step="any" min="0" data-ph="pricePh">
-
-        <button type="button" onclick="calculateCost()" id="calculateButton" data-i18n="calc"></button>
-        <h3 id="costResult" role="status"></h3>
-    </section>
-
-    <!-- 9. Organic suggestions -->
-    <section class="organic-container" aria-labelledby="organicTitle">
-        <h2 id="organicTitle" data-i18n="orgSugTitle"></h2>
-        <label for="organicType" data-i18n="orgSel"></label>
-        <select id="organicType" onchange="showOrganicSuggestion()"></select>
-        <div id="organicResult"></div>
-    </section>
-
-    <!-- 10. Crop calendar -->
-    <section class="calendar-container" aria-labelledby="calendarTitle">
-        <h2 id="calendarTitle" data-i18n="calTitle"></h2>
-        <label for="calendarCrop" data-i18n="calLabel"></label>
-        <select id="calendarCrop" onchange="showCropCalendar()"></select>
-        <div id="calendarResult"></div>
-    </section>
-
-</main>
-
-<footer><p data-i18n="footer"></p></footer>
-<div id="toast" role="status"></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+    
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="script.js"></script>
+<section class="farmer-tips">
+    <h2>🌾 Smart Farming Tips</h2>
+    <ul>
+        <li>Test your soil regularly.</li>
+        <li>Use fertilizers according to soil test results.</li>
+        <li>Choose fertilizers suitable for your crop.</li>
+        <li>Avoid excessive fertilizer use.</li>
+        <li>Consult agricultural experts for advice.</li>
+    </ul>
+</section>
+<!-- Smart Ferti Chatbot -->
+<div class="chatbot-container">
+    <h2>🌱 Smart Ferti Assistant</h2>
+
+    <div id="chatMessages">
+        <p class="bot-message">
+            Hello! Ask me any farming question.
+        </p>
+    </div>
+
+    <div class="chat-input-area">
+        <input
+            type="text"
+            id="chatInput"
+            placeholder="Ask your farming question..."
+        >
+
+<button onclick="startChatMic()">🎤</button>
+<button onclick="sendMessage()">Send</button>
+    </div>
+</div
+    <!-- Fertilizer Cost Calculator -->
+<div class="calculator-container">
+
+    <h2 id="costTitle">🧮 Fertilizer Cost Calculator</h2>
+
+    <label id="fertilizerLabel">Fertilizer Name:</label>
+    <select id="fertilizerName">
+        <option value="Urea">Urea / యూరియా</option>
+        <option value="DAP">DAP / డీఏపీ</option>
+        <option value="MOP">MOP / పొటాష్</option>
+        <option value="Organic">Organic Manure / సేంద్రియ ఎరువు</option>
+    </select>
+
+    <label id="quantityLabel">Quantity (kg):</label>
+    <input type="number" id="fertilizerQuantity" placeholder="Enter quantity">
+
+    <label id="priceLabel">Price per kg (₹):</label>
+    <input type="number" id="fertilizerPrice" placeholder="Enter price">
+
+    <button onclick="calculateCost()" id="calculateButton">
+        Calculate Cost
+    </button>
+
+    <h3 id="costResult"></h3>
+
+</div>
+    <!-- Organic Fertilizer Suggestions -->
+<div class="organic-container">
+
+    <h2 id="organicTitle">🌿 Organic Fertilizer Suggestions</h2>
+
+    <label id="organicLabel">Select Organic Fertilizer:</label>
+
+    <select id="organicType" onchange="showOrganicSuggestion()">
+        <option value="">Select Fertilizer</option>
+        <option value="vermicompost">Vermicompost</option>
+        <option value="compost">Compost</option>
+        <option value="fym">Farmyard Manure</option>
+        <option value="neem">Neem Cake</option>
+        <option value="green">Green Manure</option>
+    </select>
+
+    <div id="organicResult"></div>
+
+</div>
+    <!-- Smart Ferti Crop Calendar -->
+<div class="calendar-container">
+
+    <h2 id="calendarTitle">📅 Smart Crop Calendar</h2>
+
+    <label id="calendarCropLabel">Select Crop:</label>
+
+    <select id="calendarCrop" onchange="showCropCalendar()">
+        <option value="">Select Crop</option>
+        <option value="Rice">Rice</option>
+        <option value="Maize">Maize</option>
+        <option value="Groundnut">Groundnut</option>
+        <option value="Cotton">Cotton</option>
+        <option value="Chilli">Chilli</option>
+        <option value="Tomato">Tomato</option>
+        <option value="Wheat">Wheat</option>
+        <option value="Sugarcane">Sugarcane</option>
+        <option value="Potato">Potato</option>
+        <option value="Onion">Onion</option>
+        <option value="Banana">Banana</option>
+        <option value="Mango">Mango</option>
+    </select>
+
+    <div id="calendarResult"></div>
+
+</div>
 </body>
 </html>
