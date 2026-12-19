@@ -154,6 +154,7 @@ document.getElementById("organicType").options[4].text = "వేప పిండ
 document.getElementById("organicType").options[5].text = "పచ్చిరొట్ట ఎరువు";
         document.getElementById("calendarTitle").innerText = "📅 పంటల క్యాలెండర్";
 document.getElementById("calendarCropLabel").innerText = "పంటను ఎంచుకోండి:";
+document.getElementById("sowingDateLabel").innerText = "🌱 విత్తే / నాటే తేదీ:";        
 document.getElementById("calendarCrop").options[0].text = "పంటను ఎంచుకోండి";
         // Soil Types and Suitable Crops - Telugu
 document.getElementById("soilCropTitle").innerText = "🌱 నేల రకాలు మరియు అనుకూల పంటలు";
