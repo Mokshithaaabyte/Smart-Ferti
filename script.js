@@ -739,9 +739,12 @@ function showCropCalendar() {
                 : "Note: These are illustrative dates only. Actual crop stages vary by variety and local conditions."}
         </p>
     `;
-}
-}    const file = this.files[0];
 
+
+}
+
+document.getElementById("soilCardInput").addEventListener("change", function () {
+    const file = this.files[0];
     if (file) {
         const preview = document.getElementById("soilCardPreview");
         preview.src = URL.createObjectURL(file);
