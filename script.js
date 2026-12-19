@@ -196,6 +196,20 @@ document.getElementById("organicType").options[5].text = "Green Manure";
         document.getElementById("calendarTitle").innerText = "📅 Smart Crop Calendar";
 document.getElementById("calendarCropLabel").innerText = "Select Crop:";
 document.getElementById("calendarCrop").options[0].text = "Select Crop";
+        // Soil Types and Suitable Crops - English
+document.getElementById("soilCropTitle").innerText = "🌱 Soil Types & Suitable Crops";
+document.getElementById("soilCropDescription").innerText = "Select your soil type to see suitable crops.";
+document.getElementById("soilTypeLabel").innerText = "Select Soil Type:";
+
+document.getElementById("soilDefault").innerText = "Select Soil Type";
+document.getElementById("sandyOption").innerText = "Sandy Soil";
+document.getElementById("clayOption").innerText = "Clay Soil";
+document.getElementById("loamyOption").innerText = "Loamy Soil";
+document.getElementById("siltyOption").innerText = "Silty Soil";
+document.getElementById("blackOption").innerText = "Black Soil";
+document.getElementById("redOption").innerText = "Red Soil";
+
+document.getElementById("soilCropButton").innerText = "Find Suitable Crops";
     }
 }
 document.getElementById("language").addEventListener("change", changeLanguage);
