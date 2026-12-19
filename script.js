@@ -725,6 +725,14 @@ async function readSoilCard() {
 
         const ph = Number(remaining[3]);
         const organicCarbon = Number(remaining[4]);
+        // Correct missing decimal points from OCR
+if (ph > 14 && ph <= 140) {
+    ph = ph / 10;
+}
+
+if (organicCarbon >= 10 && organicCarbon <= 100) {
+    organicCarbon = organicCarbon / 100;
+}
 
 if (document.getElementById("nitrogen").value === "")
     document.getElementById("nitrogen").value = n;
