@@ -722,10 +722,8 @@ async function readSoilCard() {
                 "Could not identify pH and Organic Carbon. Please enter them manually.";
             return;
         }
-
-        const ph = Number(remaining[3]);
-        const organicCarbon = Number(remaining[4]);
-        // Correct missing decimal points from OCR
+let ph = Number(remaining[3]);
+let organicCarbon = Number(remaining[4]);        // Correct missing decimal points from OCR
 if (ph > 14 && ph <= 140) {
     ph = ph / 10;
 }
