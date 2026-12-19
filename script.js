@@ -725,12 +725,20 @@ async function readSoilCard() {
         const ph = Number(remaining[3]);
         const organicCarbon = Number(remaining[4]);
 
-        document.getElementById("nitrogen").value = n;
-        document.getElementById("phosphorus").value = p;
-        document.getElementById("potassium").value = k;
-        document.getElementById("ph").value = ph;
-        document.getElementById("organicCarbon").value = organicCarbon;
+if (document.getElementById("nitrogen").value === "")
+    document.getElementById("nitrogen").value = n;
 
+if (document.getElementById("phosphorus").value === "")
+    document.getElementById("phosphorus").value = p;
+
+if (document.getElementById("potassium").value === "")
+    document.getElementById("potassium").value = k;
+
+if (document.getElementById("ph").value === "")
+    document.getElementById("ph").value = ph;
+
+if (document.getElementById("organicCarbon").value === "")
+    document.getElementById("organicCarbon").value = organicCarbon;
         result.textContent =
             "Values extracted. Please verify all five values before submitting.";
 
