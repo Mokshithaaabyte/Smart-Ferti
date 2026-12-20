@@ -782,3 +782,55 @@ if (document.getElementById("organicCarbon").value === "")
         console.error(error);
     }
 }
+function showSoilCrops() {
+
+    const soilType = document.getElementById("soilTypeSelect").value;
+    const language = document.getElementById("language").value;
+    const result = document.getElementById("soilCropResult");
+
+    if (soilType === "") {
+        result.innerHTML = language === "te"
+            ? "దయచేసి నేల రకాన్ని ఎంచుకోండి."
+            : "Please select a soil type.";
+        return;
+    }
+
+    const crops = {
+        sandy: {
+            en: "Groundnut, Watermelon, Carrot, Millets",
+            te: "వేరుశెనగ, పుచ్చకాయ, క్యారెట్, చిరుధాన్యాలు"
+        },
+        clay: {
+            en: "Rice, Wheat, Pigeon Pea",
+            te: "వరి, గోధుమ, కందులు"
+        },
+        loamy: {
+            en: "Maize, Vegetables, Wheat, Pulses",
+            te: "మొక్కజొన్న, కూరగాయలు, గోధుమ, పప్పుధాన్యాలు"
+        },
+        silty: {
+            en: "Rice, Sugarcane, Vegetables",
+            te: "వరి, చెరకు, కూరగాయలు"
+        },
+        black: {
+            en: "Cotton, Sorghum, Soybean, Pigeon Pea",
+            te: "పత్తి, జొన్న, సోయాబీన్, కందులు"
+        },
+        red: {
+            en: "Groundnut, Millets, Pulses, Mango",
+            te: "వేరుశెనగ, చిరుధాన్యాలు, పప్పుధాన్యాలు, మామిడి"
+        }
+    };
+
+    const selectedCrops = crops[soilType];
+
+    result.innerHTML = `
+        <h3>${language === "te"
+            ? "🌱 అనుకూలమైన పంటలు"
+            : "🌱 Suitable Crops"}</h3>
+
+        <p>${language === "te"
+            ? selectedCrops.te
+            : selectedCrops.en}</p>
+    `;
+}
