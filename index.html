@@ -109,29 +109,31 @@ style="display:none; width:250px; margin-top:15px;"
     <p>Your soil analysis will appear here.</p>  
 </div>  
    <section class="disease-scanner">  
-       <!-- Soil Types and Crop Suggestions -->
+<!-- Soil Types and Crop Suggestions -->
 <section class="soil-crop-container">
 
-<h2 id="soilCropTitle">🌱 Soil Types & Suitable Crops</h2>
+    <h2 id="soilCropTitle">🌱 Soil Types & Suitable Crops</h2>
 
-<p id="soilCropDescription">
-    Select your soil type to see suitable crops.
-</p>
+    <p id="soilCropDescription">
+        Select your soil type to see suitable crops.
+    </p>
 
-<label id="soilTypeLabel">Select Soil Type:</label>
+    <label id="soilTypeLabel">Select Soil Type:</label>
 
-<select id="soilTypeSelect">
-    <option value="" id="soilDefault">Select Soil Type</option>
-    <option value="sandy" id="sandyOption">Sandy Soil</option>
-    <option value="clay" id="clayOption">Clay Soil</option>
-    <option value="loamy" id="loamyOption">Loamy Soil</option>
-    <option value="silty" id="siltyOption">Silty Soil</option>
-    <option value="black" id="blackOption">Black Soil</option>
-    <option value="red" id="redOption">Red Soil</option>
-</select>
-<button type="button" id="soilCropButton" onclick="showSoilCrops()">
-    Find Suitable Crops
-</button>
+    <select id="soilTypeSelect">
+        <option value="" id="soilDefault">Select Soil Type</option>
+        <option value="sandy" id="sandyOption">Sandy Soil</option>
+        <option value="clay" id="clayOption">Clay Soil</option>
+        <option value="loamy" id="loamyOption">Loamy Soil</option>
+        <option value="silty" id="siltyOption">Silty Soil</option>
+        <option value="black" id="blackOption">Black Soil</option>
+        <option value="red" id="redOption">Red Soil</option>
+    </select>
+
+    <button type="button" id="soilCropButton"
+        onclick="showSoilCrops()">
+        Find Suitable Crops
+    </button>
 
     <div id="soilCropResult"></div>
 
