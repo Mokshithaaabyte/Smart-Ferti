@@ -1,247 +1,243 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Smart Ferti</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<!DOCTYPE html>  <html>  
+<head>  
+    <title>Smart Ferti</title>  
+    <link rel="stylesheet" href="style.css">  
+</head>  
+<body>  <h1>🌱 Smart Ferti</h1>  
+<p id="title">Smart Fertilizer Recommendation System</p>
 
-    <h1>🌱 Smart Ferti</h1>
-    <p id="title">Smart Fertilizer Recommendation System</p>
-<p id="description">Get suitable fertilizer recommendations for your crops.</p>
-    <label>Select Language:</label>
-<select id="language">
-    <option value="en">English</option>
-    <option value="te">తెలుగు</option>
-</select>
-<p>Smart Fertilizer Recommendation System</p>
-<p>స్మార్ట్ ఎరువుల సిఫార్సు వ్యవస్థ</p>
-    <h2>Fertilizer Recommendation System</h2>
+<p id="description">Get suitable fertilizer recommendations for your crops.</p>  
+    <label>Select Language:</label>  
+<select id="language" onchange="changeLanguage()">  
+    <option value="en">English</option>  
+    <option value="te">తెలుగు</option>  
+</select>  
+<p>Smart Fertilizer Recommendation System</p>  
+<p>స్మార్ట్ ఎరువుల సిఫార్సు వ్యవస్థ</p>  
+    <h2>Fertilizer Recommendation System</h2>  <p>Get suitable fertilizer recommendations  
+for your crops.</p>  
 
-    <p>Get suitable fertilizer recommendations
-    for your crops.</p>
+<label id="cropLabel">Enter Crop Name:</label>  
+<select id="crop">  
+<option value="">Select Crop</option>  
+<option value="Rice">Rice</option>  
+<option value="Maize">Maize</option>  
+<option value="Groundnut">Groundnut</option>  
+<option value="Cotton">Cotton</option>  
+<option value="Chilli">Chilli</option>  
+<option value="Tomato">Tomato</option>  
+<option value="Wheat">Wheat</option>  
+<option value="Sugarcane">Sugarcane</option>  
+<option value="Potato">Potato</option>  
+<option value="Onion">Onion</option>  
+<option value="Brinjal">Brinjal</option>  
+<option value="Okra">Okra</option>  
+<option value="Soybean">Soybean</option>  
+<option value="Sunflower">Sunflower</option>  
+<option value="Mustard">Mustard</option>  
+<option value="Millet">Millet</option>  
+<option value="Sorghum">Sorghum</option>  
+<option value="Banana">Banana</option>  
+<option value="Mango">Mango</option>  
+<option value="Coconut">Coconut</option>  
+<option value="Turmeric">Turmeric</option>  
+<option value="Ginger">Ginger</option>  
+<option value="Papaya">Papaya</option>
 
-    <label id="cropLabel">Enter Crop Name:</label>
-    <select id="crop">
-    <option value="">Select Crop</option>
-    <option value="Rice">Rice</option>
-    <option value="Maize">Maize</option>
-    <option value="Groundnut">Groundnut</option>
-    <option value="Cotton">Cotton</option>
-    <option value="Chilli">Chilli</option>
-    <option value="Tomato">Tomato</option>
-    <option value="Wheat">Wheat</option>
-    <option value="Sugarcane">Sugarcane</option>
-    <option value="Potato">Potato</option>
-    <option value="Onion">Onion</option>
-    <option value="Brinjal">Brinjal</option>
-    <option value="Okra">Okra</option>
-    <option value="Soybean">Soybean</option>
-    <option value="Sunflower">Sunflower</option>
-    <option value="Mustard">Mustard</option>
-    <option value="Millet">Millet</option>
-    <option value="Sorghum">Sorghum</option>
-    <option value="Banana">Banana</option>
-    <option value="Mango">Mango</option>
-    <option value="Coconut">Coconut</option>
-    <option value="Turmeric">Turmeric</option>
-    <option value="Ginger">Ginger</option>
-    <option value="Papaya">Papaya</option>
-</select>
+</select>  <button type="button" onclick="startVoiceInput('crop')">🎤 Speak Crop</button>  
 
-    <button type="button" onclick="startVoiceInput('crop')">🎤 Speak Crop</button>
+<label id="nitrogenLabel">Nitrogen (N)-kg/ha:</label>  
+<input type="number" id="nitrogen">  
+<label id="areaLabel">Land Area (in acres):</label>  
+<label id="seasonLabel">Select Season:</label>
 
-    <label id="nitrogenLabel">Nitrogen (N)-kg/ha:</label>
-    <input type="number" id="nitrogen">
-    <label id="areaLabel">Land Area (in acres):</label>
-    <label id="seasonLabel">Select Season:</label>
-<select id="season">
-    <option value="">Select Season</option>
-    <option value="Kharif">Kharif</option>
-    <option value="Rabi">Rabi</option>
-</select>
-<input type="number" id="area" step="0.1" min="0">
-    
+<select id="season">  
+    <option value="">Select Season</option>  
+    <option value="Kharif">Kharif</option>  
+    <option value="Rabi">Rabi</option>  
+</select>  
+<input type="number" id="area" step="0.1" min="0">  <label id="phosphorusLabel">Phosphorus (P)-kg/ha:</label>  
+<input type="number" id="phosphorus">  
 
-    <label id="phosphorusLabel">Phosphorus (P)-kg/ha:</label>
-    <input type="number" id="phosphorus">
+<label id="potassiumLabel">Potassium (K)-kg/ha:</label>  
+<input type="number" id="potassium">
 
-    <label id="potassiumLabel">Potassium (K)-kg/ha:</label>
-    <input type="number" id="potassium">
 <label id="organicCarbonLabel">Organic Carbon (OC) - %:</label>
 <input type="number" id="organicCarbon" step="0.01" min="0">
-    <h3>📄 Upload Soil Health Card</h3>
+<h3>📄 Upload Soil Health Card</h3>
 
 <input
-    type="file"
-    id="soilCardInput"
-    accept="image/*"
->
+type="file"
+id="soilCardInput"
+accept="image/*"
+
+> 
 
 <img
-    id="soilCardPreview"
-    style="display:none; width:250px; margin-top:15px;"
->
-    <button type="button" onclick="readSoilCard()">
-    📄 Extract Soil Values
-</button>
+id="soilCardPreview"
+style="display:none; width:250px; margin-top:15px;"
 
-<div id="ocrResult"></div>
-    <label id="phLabel">Soil pH:</label>
-    <input type="number" id="ph" step="0.1">
-    <div class="ph-scale">
-    <div class="ph-labels">
-        <span>Acidic</span>
-        <span>Near Neutral</span>
-        <span>Alkaline</span>
-    </div>
-    <div class="ph-bar">
-        <div id="phMarker"></div>
-    </div>
-    <p id="phStatus">Enter soil pH to see its level</p>
-        <p id="phAdvice">
-    Soil improvement advice will appear here.
-</p>
-</div>
-        
-    <label id="locationLabel">Enter Your Location:</label>
-<input type="text" id="location" placeholder="Example: Guntur">
+> 
 
-    <button id="recommendButton" onclick="recommend()">Get Recommendation</button>
-    <button onclick="downloadReport()">Download Report</button>
+<button type="button" onclick="readSoilCard()">  
+📄 Extract Soil Values
 
-<div id="result"></div>
-        class="result-box">
-    <h2>🌱 Soil Health Dashboard</h2>
-    <p>Your soil analysis will appear here.</p>
-</div>
-   <section class="disease-scanner">
-    <h2>🌿 AI Crop Disease Scanner</h2>
+</button>  <div id="ocrResult"></div>  
+    <label id="phLabel">Soil pH:</label>  
+    <input type="number" id="ph" step="0.1">  
+    <div class="ph-scale">  
+    <div class="ph-labels">  
+        <span>Acidic</span>  
+        <span>Near Neutral</span>  
+        <span>Alkaline</span>  
+    </div>  
+    <div class="ph-bar">  
+        <div id="phMarker"></div>  
+    </div>  
+    <p id="phStatus">Enter soil pH to see its level</p>  
+        <p id="phAdvice">  
+    Soil improvement advice will appear here.  
+</p>  
+</div>  <label id="locationLabel">Enter Your Location:</label>
 
-    <p>Scan a crop leaf or upload a photo to check for possible diseases.</p>
+<input type="text" id="location" placeholder="Example: Guntur">  <button id="recommendButton" onclick="recommend()">Get Recommendation</button>  
+<button onclick="downloadReport()">Download Report</button>
 
-    <h3>📷 Scan with Camera</h3>
-    <input type="file" id="cameraInput"
-        accept="image/*" capture="environment">
+<div id="result"></div>  
+        class="result-box">  
+    <h2>🌱 Soil Health Dashboard</h2>  
+    <p>Your soil analysis will appear here.</p>  
+</div>  
+   <section class="disease-scanner">  
+       <!-- Soil Types and Crop Suggestions -->  
+<section class="soil-crop-container">  <select id="soilTypeSelect">  
+<option value="" id="soilDefault">Select Soil Type</option>  
+<option value="sandy" id="sandyOption">Sandy Soil</option>  
+<option value="clay" id="clayOption">Clay Soil</option>  
+<option value="loamy" id="loamyOption">Loamy Soil</option>  
+<option value="silty" id="siltyOption">Silty Soil</option>  
+<option value="black" id="blackOption">Black Soil</option>  
+<option value="red" id="redOption">Red Soil</option>
 
-    <h3>🖼️ Upload Crop Photo</h3>
-    <input type="file" id="uploadInput"
-        accept="image/*">
+</select>  <button type="button" id="soilCropButton" onclick="showSoilCrops()">  
+Find Suitable Crops
 
-    <img id="cropPreview"
-        style="display:none; width:250px; margin-top:15px;">
+</button>  <div id="soilCropResult"></div>
 
-    <button type="button" onclick="analyzeCrop()">
-        🔍 Check Crop Disease
-    </button>
+</section>  
+    <h2>🌿 AI Crop Disease Scanner</h2>  <p>Scan a crop leaf or upload a photo to check for possible diseases.</p>  
 
-    <div id="diseaseResult"></div>
-</section> 
+<h3>📷 Scan with Camera</h3>  
+<input type="file" id="cameraInput"  
+    accept="image/*" capture="environment">  
 
-    
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<script src="script.js"></script>
-<section class="farmer-tips">
-    <h2>🌾 Smart Farming Tips</h2>
-    <ul>
-        <li>Test your soil regularly.</li>
-        <li>Use fertilizers according to soil test results.</li>
-        <li>Choose fertilizers suitable for your crop.</li>
-        <li>Avoid excessive fertilizer use.</li>
-        <li>Consult agricultural experts for advice.</li>
-    </ul>
-</section>
-<!-- Smart Ferti Chatbot -->
-<div class="chatbot-container">
-    <h2>🌱 Smart Ferti Assistant</h2>
+<h3>🖼️ Upload Crop Photo</h3>  
+<input type="file" id="uploadInput"  
+    accept="image/*">  
 
-    <div id="chatMessages">
-        <p class="bot-message">
-            Hello! Ask me any farming question.
-        </p>
-    </div>
+<img id="cropPreview"  
+    style="display:none; width:250px; margin-top:15px;">  
 
-    <div class="chat-input-area">
-        <input
-            type="text"
-            id="chatInput"
-            placeholder="Ask your farming question..."
-        >
+<button type="button" onclick="analyzeCrop()">  
+    🔍 Check Crop Disease  
+</button>  
+
+<div id="diseaseResult"></div>
+
+</section>   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>  <script src="script.js"></script>  <section class="farmer-tips">  
+    <h2>🌾 Smart Farming Tips</h2>  
+    <ul>  
+        <li>Test your soil regularly.</li>  
+        <li>Use fertilizers according to soil test results.</li>  
+        <li>Choose fertilizers suitable for your crop.</li>  
+        <li>Avoid excessive fertilizer use.</li>  
+        <li>Consult agricultural experts for advice.</li>  
+    </ul>  
+</section>  
+<!-- Smart Ferti Chatbot -->  
+<div class="chatbot-container">  
+    <h2>🌱 Smart Ferti Assistant</h2>  <div id="chatMessages">  
+    <p class="bot-message">  
+        Hello! Ask me any farming question.  
+    </p>  
+</div>  
+
+<div class="chat-input-area">  
+    <input  
+        type="text"  
+        id="chatInput"  
+        placeholder="Ask your farming question..."  
+    >
 
 <button onclick="startChatMic()">🎤</button>
 <button onclick="sendMessage()">Send</button>
-    </div>
-</div
-    <!-- Fertilizer Cost Calculator -->
-<div class="calculator-container">
-
-    <h2 id="costTitle">🧮 Fertilizer Cost Calculator</h2>
-
-    <label id="fertilizerLabel">Fertilizer Name:</label>
-    <select id="fertilizerName">
-        <option value="Urea">Urea / యూరియా</option>
-        <option value="DAP">DAP / డీఏపీ</option>
-        <option value="MOP">MOP / పొటాష్</option>
-        <option value="Organic">Organic Manure / సేంద్రియ ఎరువు</option>
-    </select>
-
-    <label id="quantityLabel">Quantity (kg):</label>
-    <input type="number" id="fertilizerQuantity" placeholder="Enter quantity">
-
-    <label id="priceLabel">Price per kg (₹):</label>
-    <input type="number" id="fertilizerPrice" placeholder="Enter price">
-
-    <button onclick="calculateCost()" id="calculateButton">
-        Calculate Cost
-    </button>
-
-    <h3 id="costResult"></h3>
-
 </div>
-    <!-- Organic Fertilizer Suggestions -->
-<div class="organic-container">
 
-    <h2 id="organicTitle">🌿 Organic Fertilizer Suggestions</h2>
+</div  
+    <!-- Fertilizer Cost Calculator -->  
+<div class="calculator-container">  <h2 id="costTitle">🧮 Fertilizer Cost Calculator</h2>  
 
-    <label id="organicLabel">Select Organic Fertilizer:</label>
+<label id="fertilizerLabel">Fertilizer Name:</label>  
+<select id="fertilizerName">  
+    <option value="Urea">Urea / యూరియా</option>  
+    <option value="DAP">DAP / డీఏపీ</option>  
+    <option value="MOP">MOP / పొటాష్</option>  
+    <option value="Organic">Organic Manure / సేంద్రియ ఎరువు</option>  
+</select>  
 
-    <select id="organicType" onchange="showOrganicSuggestion()">
-        <option value="">Select Fertilizer</option>
-        <option value="vermicompost">Vermicompost</option>
-        <option value="compost">Compost</option>
-        <option value="fym">Farmyard Manure</option>
-        <option value="neem">Neem Cake</option>
-        <option value="green">Green Manure</option>
-    </select>
+<label id="quantityLabel">Quantity (kg):</label>  
+<input type="number" id="fertilizerQuantity" placeholder="Enter quantity">  
 
-    <div id="organicResult"></div>
+<label id="priceLabel">Price per kg (₹):</label>  
+<input type="number" id="fertilizerPrice" placeholder="Enter price">  
 
-</div>
-    <!-- Smart Ferti Crop Calendar -->
-<div class="calendar-container">
+<button onclick="calculateCost()" id="calculateButton">  
+    Calculate Cost  
+</button>  
 
-    <h2 id="calendarTitle">📅 Smart Crop Calendar</h2>
+<h3 id="costResult"></h3>
 
-    <label id="calendarCropLabel">Select Crop:</label>
+</div>  
+    <!-- Organic Fertilizer Suggestions -->  
+<div class="organic-container">  <h2 id="organicTitle">🌿 Organic Fertilizer Suggestions</h2>  
 
-    <select id="calendarCrop" onchange="showCropCalendar()">
-        <option value="">Select Crop</option>
-        <option value="Rice">Rice</option>
-        <option value="Maize">Maize</option>
-        <option value="Groundnut">Groundnut</option>
-        <option value="Cotton">Cotton</option>
-        <option value="Chilli">Chilli</option>
-        <option value="Tomato">Tomato</option>
-        <option value="Wheat">Wheat</option>
-        <option value="Sugarcane">Sugarcane</option>
-        <option value="Potato">Potato</option>
-        <option value="Onion">Onion</option>
-        <option value="Banana">Banana</option>
-        <option value="Mango">Mango</option>
-    </select>
+<label id="organicLabel">Select Organic Fertilizer:</label>  
 
-    <div id="calendarResult"></div>
+<select id="organicType" onchange="showOrganicSuggestion()">  
+    <option value="">Select Fertilizer</option>  
+    <option value="vermicompost">Vermicompost</option>  
+    <option value="compost">Compost</option>  
+    <option value="fym">Farmyard Manure</option>  
+    <option value="neem">Neem Cake</option>  
+    <option value="green">Green Manure</option>  
+</select>  
 
-</div>
-</body>
+<div id="organicResult"></div>
+
+</div>  
+    <!-- Smart Ferti Crop Calendar -->  
+<div class="calendar-container">  <h2 id="calendarTitle">📅 Smart Crop Calendar</h2>  
+
+<label id="calendarCropLabel">Select Crop:</label>  
+
+<select id="calendarCrop" onchange="showCropCalendar()">  
+    <option value="">Select Crop</option>  
+    <option value="Rice">Rice</option>  
+    <option value="Maize">Maize</option>  
+    <option value="Groundnut">Groundnut</option>  
+    <option value="Cotton">Cotton</option>  
+    <option value="Chilli">Chilli</option>  
+    <option value="Tomato">Tomato</option>  
+    <option value="Wheat">Wheat</option>  
+    <option value="Sugarcane">Sugarcane</option>  
+    <option value="Potato">Potato</option>  
+    <option value="Onion">Onion</option>  
+    <option value="Banana">Banana</option>  
+    <option value="Mango">Mango</option>  
+</select>  
+
+<div id="calendarResult"></div>
+
+</div>  
+</body>  
 </html>
