@@ -155,6 +155,20 @@ document.getElementById("organicType").options[5].text = "పచ్చిరొ�
         document.getElementById("calendarTitle").innerText = "📅 పంటల క్యాలెండర్";
 document.getElementById("calendarCropLabel").innerText = "పంటను ఎంచుకోండి:";
 document.getElementById("calendarCrop").options[0].text = "పంటను ఎంచుకోండి";
+        // Soil Types and Suitable Crops - Telugu
+document.getElementById("soilCropTitle").innerText = "🌱 నేల రకాలు మరియు అనుకూల పంటలు";
+document.getElementById("soilCropDescription").innerText = "అనుకూల పంటలను చూడటానికి మీ నేల రకాన్ని ఎంచుకోండి.";
+document.getElementById("soilTypeLabel").innerText = "నేల రకాన్ని ఎంచుకోండి:";
+
+document.getElementById("soilDefault").innerText = "నేల రకాన్ని ఎంచుకోండి";
+document.getElementById("sandyOption").innerText = "ఇసుక నేల";
+document.getElementById("clayOption").innerText = "బంకమట్టి నేల";
+document.getElementById("loamyOption").innerText = "లోమీ నేల";
+document.getElementById("siltyOption").innerText = "సిల్ట్ నేల";
+document.getElementById("blackOption").innerText = "నల్ల నేల";
+document.getElementById("redOption").innerText = "ఎర్ర నేల";
+
+document.getElementById("soilCropButton").innerText = "అనుకూల పంటలను చూడండి";
     } else {
         document.getElementById("title").innerText = "Smart Fertilizer Recommendation System";
         document.getElementById("description").innerText = "Get suitable fertilizer recommendations for your crops.";
