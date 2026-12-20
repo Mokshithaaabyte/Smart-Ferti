@@ -196,6 +196,7 @@ document.getElementById("organicType").options[4].text = "Neem Cake";
 document.getElementById("organicType").options[5].text = "Green Manure";
         document.getElementById("calendarTitle").innerText = "📅 Smart Crop Calendar";
 document.getElementById("calendarCropLabel").innerText = "Select Crop:";
+        document.getElementById("sowingDateLabel").innerText = "🌱 Sowing / Planting Date:";
 document.getElementById("calendarCrop").options[0].text = "Select Crop";
         // Soil Types and Suitable Crops - English
 document.getElementById("soilCropTitle").innerText = "🌱 Soil Types & Suitable Crops";
