@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Smart Ferti</title>
+<meta name="description" content="Smart Ferti is a farmer-support demo with crop information, manual soil-card entry, illustrative fertiliser calculations, cost estimates, schedules and weather guidance.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef3ea;--fg:#1d2a1f;--card:#fff;--pri:#1f6b3a;--on:#fff;--mut:#5d6b60;--bd:#d3dfd0;--soil:#4a2f1b;--acc:#f2a900;--bad:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a13;--fg:#e8f1e9;--card:#18261c;--pri:#5fcf84;--on:#07200f;--mut:#9db3a2;--bd:#2a4132;--soil:#2a1b10;--acc:#ffc233;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#101a13;--fg:#e8f1e9;--card:#18261c;--pri:#5fcf84;--on:#07200f;--mut:#9db3a2;--bd:#2a4132;--soil:#2a1b10;--acc:#ffc233;--bad:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 "Noto Sans","Noto Sans Telugu","Noto Sans Devanagari",system-ui,sans-serif;padding-bottom:84px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--soil);z-index:10}
+header{background:var(--soil);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:9;padding:10px 14px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand img{width:48px;height:48px;object-fit:contain;border-radius:10px;background:#083018;border:1px solid rgba(255,255,255,.2);flex:0 0 auto}.brand b{font-size:1.08rem;letter-spacing:.2px}
+header b{font-size:20px}
+.lang button{background:transparent;color:#fff;border:1.5px solid #ffffff66;border-radius:8px;padding:6px 9px;font-size:14px;margin-left:4px}
+.lang button.on{background:var(--acc);color:#2a1b10;border-color:var(--acc);font-weight:700}
+.furrow{display:block;width:100%;height:34px;background:var(--soil)}
+main{max-width:560px;margin:0 auto;padding:12px 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0}
+h2{font-size:20px;margin:0 0 8px}h3{font-size:17px;margin:12px 0 6px}
+label{display:block;font-weight:600;font-size:15px;margin:8px 0 4px}
+input,select{width:100%;font:inherit;padding:13px;border:2px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.btn{width:100%;font:inherit;font-weight:700;padding:15px;border:0;border-radius:12px;background:var(--pri);color:var(--on);margin-top:12px;min-height:52px}
+.btn:disabled{opacity:.5}
+.btn.alt{background:transparent;color:var(--pri);border:2px solid var(--pri)}
+.btn.fp{background:var(--acc);color:#2a1b10}
+.btn.sm{width:auto;margin:0;padding:10px 14px;min-height:48px}
+.link{background:none;border:0;color:var(--pri);font:inherit;font-weight:600;padding:12px;width:100%;text-decoration:underline}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sr{display:flex;gap:8px}.sr input{flex:1}
+.crops{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:232px;overflow-y:auto;margin-top:8px}
+.crops button{border:2px solid var(--bd);background:var(--bg);border-radius:12px;padding:6px 2px;font-size:12px;color:var(--fg);min-height:62px;overflow-wrap:anywhere}
+.crops button span{display:block;font-size:24px}
+.crops button.on{border-color:var(--pri);background:var(--card);box-shadow:0 0 0 2px var(--pri)}
+.bar{position:relative;height:14px;border-radius:7px;margin:6px 0 2px}
+.bar i{position:absolute;top:-4px;width:6px;height:22px;background:var(--fg);border-radius:3px;transform:translateX(-3px)}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mut{color:var(--mut);font-size:14px}
+.dose{height:26px;border-radius:6px;color:#fff;padding:0 8px;line-height:26px;font-weight:700;font-size:14px;min-width:60px;white-space:nowrap}
+.why{font-size:14px;color:var(--mut);margin:2px 0 10px}
+.soilbox{background:var(--bg);border-radius:10px;padding:10px;margin-top:10px;font-size:15px}
+.err{color:var(--bad);font-weight:600;margin:8px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav button{flex:1;background:none;border:0;padding:8px 2px;font:inherit;font-size:12px;color:var(--mut);min-height:60px}
+nav button span{display:block;font-size:24px}
+nav button.on{color:var(--pri);font-weight:700;box-shadow:inset 0 3px 0 var(--pri)}
+.step{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--bd)}.step:last-child{border:0}
+.dot{width:12px;height:12px;border-radius:6px;background:var(--pri);margin-top:6px;flex:none}
+.banner{background:var(--acc);color:#2a1b10;border-radius:12px;padding:12px;font-weight:700;margin:12px 0}
+.vd{border-radius:12px;padding:12px;font-weight:700;font-size:19px;margin:10px 0;background:var(--bg)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles button{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:18px 6px;font:inherit;font-weight:700;color:var(--fg);min-height:96px}
+.tiles span{display:block;font-size:34px}
+.rn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rn button{border:2px solid var(--bd);background:var(--bg);border-radius:10px;padding:10px 2px;font:inherit;font-size:14px;color:var(--fg)}
+.rn button.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
+#toast{position:fixed;left:12px;right:12px;bottom:84px;background:var(--fg);color:var(--bg);padding:12px;border-radius:10px;text-align:center;z-index:30;display:none}
+.modal{position:fixed;inset:0;background:#000a;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal>div{background:var(--card);border-radius:16px;padding:20px;max-width:380px;width:100%;text-align:center}
+.modal .big{font-size:56px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid var(--bd);padding:6px 4px;text-align:left}
+img.prev{max-width:100%;max-height:240px;border-radius:10px;margin-top:8px}
+svg{max-width:100%;height:auto}ul{padding-left:20px;margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="app"></div><div id="toast" role="status" aria-live="polite"></div>
+<script>
+const mem={},L={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}}};
+const $=s=>document.querySelector(s);
+const TR={
+app:["Smart Ferti","స్మార్ట్ ఫెర్టి","स्मार्ट फर्टी"],tag:["Right fertiliser, right dose","సరైన ఎరువు, సరైన మోతాదు","सही खाद, सही मात्रा"],
+login:["Login","లాగిన్","लॉगिन"],reg:["Create account","ఖాతా తెరవండి","खाता बनाएँ"],user:["Username","వినియోగదారు పేరు","उपयोगकर्ता नाम"],pass:["Password","పాస్‌వర్డ్","पासवर्ड"],
+fp:["Open with fingerprint","వేలిముద్రతో తెరవండి","फिंगरप्रिंट से खोलें"],noacc:["New farmer? Create account","కొత్త రైతా? ఖాతా తెరవండి","नए किसान? खाता बनाएँ"],hasacc:["Have an account? Login","ఖాతా ఉందా? లాగిన్","खाता है? लॉगिन"],
+bad:["Wrong username or password","పేరు లేదా పాస్‌వర్డ్ తప్పు","नाम या पासवर्ड गलत है"],exists:["Username already taken","ఈ పేరు ఇప్పటికే ఉంది","यह नाम पहले से है"],inv:["Username 3-20 letters/numbers, password 6+","పేరు 3-20 అక్షరాలు/అంకెలు, పాస్‌వర్డ్ 6+","नाम 3-20 अक्षर/अंक, पासवर्ड 6+"],
+r429:["429 Too many tries. Wait 1 minute.","429 చాలా ప్రయత్నాలు. 1 నిమిషం ఆగండి.","429 बहुत प्रयास। 1 मिनट रुकें।"],r403:["403 Not allowed for your role","403 మీ పాత్రకు అనుమతి లేదు","403 आपकी भूमिका को अनुमति नहीं"],
+hello:["Welcome","స్వాగతం","स्वागत है"],rec:["Advice","సలహా","सलाह"],sched:["Schedule","షెడ్యూల్","समय-सारणी"],dealers:["Dealers","డీలర్లు","डीलर"],me:["Profile","ప్రొఫైల్","प्रोफ़ाइल"],admin:["Admin","అడ్మిన్","एडमिन"],out:["Logout","లాగౌట్","लॉगआउट"],more:["More","మరిన్ని","और"],
+crop:["Crop","పంట","फसल"],photo:["Soil card photo","సాయిల్ కార్డు ఫోటో","मृदा कार्ड फोटो"],photoNote:["Photo selected. This static version cannot read the card automatically; enter the printed values above.","ఫోటో జత అయింది. ఈ వెర్షన్‌లో కార్డు ఆటోమేటిక్‌గా చదవదు; పై విలువలను టైప్ చేయండి.","फोटो जुड़ गई। यह संस्करण कार्ड को अपने-आप नहीं पढ़ता; ऊपर दिए मान भरें।"],
+get:["Get advice","సలహా పొందండి","सलाह लें"],listen:["Listen","వినండి","सुनें"],soil:["Soil health card","భూసార కార్డు","मृदा स्वास्थ्य कार्ड"],oc:["Organic carbon %","సేంద్రియ కర్బనం %","जैविक कार्बन %"],
+n:["Nitrogen (N)","నత్రజని (N)","नाइट्रोजन (N)"],p:["Phosphorus (P)","భాస్వరం (P)","फॉस्फोरस (P)"],k:["Potash (K)","పొటాష్ (K)","पोटाश (K)"],
+lo:["Low","తక్కువ","कम"],md:["Medium","మధ్యస్థం","मध्यम"],hi:["High","ఎక్కువ","अधिक"],
+rl:["Your soil is low in {x}, so extra is added.","మీ నేలలో {x} తక్కువ, అందుకే ఎక్కువ వేయాలి.","आपकी मिट्टी में {x} कम है, इसलिए अधिक डालें।"],rm:["{x} is medium, so the standard dose is used.","{x} మధ్యస్థం, అందుకే సాధారణ మోతాదు.","{x} मध्यम है, इसलिए सामान्य मात्रा।"],rh:["{x} is high, so less is enough.","{x} ఎక్కువ, అందుకే తక్కువ చాలు.","{x} अधिक है, इसलिए कम काफ़ी है।"],
+per:["Per acre","ఎకరాకు","प्रति एकड़"],urea:["Urea","యూరియా","यूरिया"],dap:["DAP","డీఏపీ","डीएपी"],mop:["Potash (MOP)","పొటాష్ (MOP)","पोटाश (MOP)"],kg:["kg","కిలోలు","किग्रा"],
+org:["Organic options","సేంద్రియ ఎంపికలు","जैविक विकल्प"],fym:["Farmyard manure","పశువుల ఎరువు","गोबर की खाद"],vermi:["Vermicompost","వర్మీకంపోస్ట్","वर्मीकम्पोस्ट"],neem:["Neem cake","వేప పిండి","नीम खली"],tn:["tonne","టన్ను","टन"],
+lime:["Acidic soil: add lime 200 kg/acre.","ఆమ్ల నేల: ఎకరాకు 200 కిలోల సున్నం వేయండి.","अम्लीय मिट्टी: प्रति एकड़ 200 किग्रा चूना डालें।"],gyp:["Alkaline soil: add gypsum 200 kg/acre.","క్షార నేల: ఎకరాకు 200 కిలోల జిప్సం వేయండి.","क्षारीय मिट्टी: प्रति एकड़ 200 किग्रा जिप्सम डालें।"],
+sow:["Sowing date","విత్తిన తేదీ","बुवाई की तारीख"],make:["Make schedule","షెడ్యూల్ చేయండి","समय-सारणी बनाएँ"],b0:["Basal (at sowing)","ప్రాథమిక (విత్తేటప్పుడు)","बेसल (बुवाई पर)"],b1:["Top dressing 1","పై ఎరువు 1","टॉप ड्रेसिंग 1"],b2:["Top dressing 2","పై ఎరువు 2","टॉप ड्रेसिंग 2"],
+rem:["Reminder","రిమైండర్","रिमाइंडर"],test:["Test reminder","రిమైండర్ పరీక్ష","रिमाइंडर जाँचें"],remMsg:["Reminder: fertiliser application tomorrow!","గుర్తు: రేపు ఎరువు వేయాలి!","याद दिलाना: कल खाद डालनी है!"],todayMsg:["Apply fertiliser today!","ఈరోజు ఎరువు వేయండి!","आज खाद डालें!"],none:["No schedule yet. Get advice first, then pick a sowing date.","షెడ్యూల్ లేదు. ముందు సలహా తీసుకుని విత్తన తేదీ ఎంచుకోండి.","अभी समय-सारणी नहीं। पहले सलाह लें, फिर बुवाई की तारीख चुनें।"],
+sample:["Sample dealers (demo data)","నమూనా డీలర్లు (డెమో డేటా)","नमूना डीलर (डेमो डेटा)"],you:["You","మీరు","आप"],audit:["Audit log","ఆడిట్ లాగ్","ऑडिट लॉग"],farmers:["Farmers","రైతులు","किसान"],
+enfp:["Enable fingerprint on this phone","ఈ ఫోన్‌లో వేలిముద్ర ఆన్ చేయండి","इस फोन पर फिंगरप्रिंट चालू करें"],fpok:["Fingerprint enabled","వేలిముద్ర ఆన్ అయింది","फिंगरप्रिंट चालू हुआ"],fpno:["Fingerprint not available here. Use password.","ఇక్కడ వేలిముద్ర లేదు. పాస్‌వర్డ్ వాడండి.","यहाँ फिंगरप्रिंट उपलब्ध नहीं। पासवर्ड उपयोग करें।"],
+replay:["Show guide again","గైడ్ మళ్లీ చూపండి","गाइड फिर दिखाएँ"],next:["Next","తరువాత","आगे"],skip:["Skip","దాటవేయి","छोड़ें"],fin:["Start","ప్రారంభం","शुरू करें"],inv2:["Please check the values","విలువలు సరిచూడండి","मान जाँचें"],
+note:["Doses follow guideline-style rates for demo. Confirm with your agriculture officer.","ఇవి డెమో మార్గదర్శక మోతాదులు. వ్యవసాయ అధికారితో నిర్ధారించుకోండి.","ये डेमो दिशानिर्देश-आधारित मात्राएँ हैं। कृषि अधिकारी से पुष्टि करें।"],
+try403:["Test admin page (403)","అడ్మిన్ పేజీ పరీక్ష (403)","एडमिन पेज जाँच (403)"],recs:["Advice saved","సలహాలు","सहेजी सलाह"],
+q:["Search crop (type name)","పంట వెతకండి","फसल खोजें"],mic:["Speak crop name","పంట పేరు చెప్పండి","फसल का नाम बोलें"],nomic:["Voice input is not supported on this phone. Please type.","ఈ ఫోన్‌లో వాయిస్ ఇన్‌పుట్ లేదు. టైప్ చేయండి.","इस फोन पर आवाज़ इनपुट नहीं है। टाइप करें।"],nocrop:["Crop not found","పంట దొరకలేదు","फसल नहीं मिली"],
+novoice:["Voice for this language is not installed. Phone Settings > Text-to-speech > install Telugu/Hindi voice.","ఈ భాష వాయిస్ లేదు. ఫోన్ సెట్టింగ్స్ > టెక్స్ట్-టు-స్పీచ్‌లో తెలుగు/హిందీ వాయిస్ ఇన్‌స్టాల్ చేయండి.","इस भाषा की आवाज़ नहीं है। फोन सेटिंग्स > टेक्स्ट-टू-स्पीच में तेलुगु/हिंदी आवाज़ इंस्टॉल करें।"],
+bestsoil:["Best soil","అనుకూల నేల","उपयुक्त मिट्टी"],phr:["Ideal pH","సరైన pH","उचित pH"],tmp:["Temperature","ఉష్ణోగ్రత","तापमान"],sowm:["Sowing months","విత్తే నెలలు","बुवाई के महीने"],phok:["Your soil pH suits this crop.","మీ నేల pH ఈ పంటకు సరిపోతుంది.","आपकी मिट्टी का pH इस फसल के लिए ठीक है।"],phbad:["Your soil pH is outside the ideal range.","మీ నేల pH సరైన పరిధిలో లేదు.","आपकी मिट्टी का pH उचित सीमा से बाहर है।"],
+sl_loam:["Well-drained loam","నీరు ఇంకే గరప నేల","अच्छी जल निकासी वाली दोमट"],sl_clay:["Black / clay soil","నల్ల రేగడి నేల","काली / चिकनी मिट्टी"],sl_red:["Red loamy soil","ఎర్ర గరప నేల","लाल दोमट मिट्टी"],sl_sandy:["Sandy loam","ఇసుక గరప నేల","बलुई दोमट"],sl_alluv:["Alluvial soil","ఒండ్రు నేల","जलोढ़ मिट्टी"],
+cost:["Fertiliser cost","ఎరువుల ఖర్చు","खाद का खर्च"],acres:["Acres","ఎకరాలు","एकड़"],price:["Price per bag (₹)","బస్తా ధర (₹)","बोरी का दाम (₹)"],bags:["bags","బస్తాలు","बोरी"],total:["Total","మొత్తం","कुल"],priceNote:["Prices are examples. Ask your dealer for today's price.","ధరలు ఉదాహరణలు. నేటి ధర డీలర్‌ను అడగండి.","दाम उदाहरण हैं। आज का दाम डीलर से पूछें।"],
+scan:["Scan","స్కాన్","स्कैन"],scanT:["Check crop disease","పంట తెగులు తనిఖీ","फसल रोग जाँच"],take:["Take or choose a leaf photo","ఆకు ఫోటో తీయండి లేదా ఎంచుకోండి","पत्ते की फोटो लें या चुनें"],scanGo:["Find disease","తెగులు కనుగొనండి","रोग पता करें"],scanning:["Checking…","తనిఖీ చేస్తోంది…","जाँच हो रही है…"],
+nosample:["AI disease analysis is not configured on this GitHub Pages version. Please show the leaf to an agriculture officer.","ఈ GitHub Pages వెర్షన్‌లో AI తెగులు విశ్లేషణ అమర్చలేదు. ఆకును వ్యవసాయ అధికారికి చూపండి.","इस GitHub Pages संस्करण में AI रोग जाँच उपलब्ध नहीं है। पत्ता कृषि अधिकारी को दिखाएँ।"],healthy:["Plant looks healthy","మొక్క ఆరోగ్యంగా ఉంది","पौधा स्वस्थ दिखता है"],disease:["Problem","సమస్య","समस्या"],cause:["Cause","కారణం","कारण"],treat:["What to do","ఏం చేయాలి","क्या करें"],orgt:["Organic ways","సేంద్రియ పద్ధతులు","जैविक उपाय"],prevent:["Prevent next time","మళ్లీ రాకుండా","आगे से रोकथाम"],
+scanNote:["AI guess. Confirm with an agriculture officer before using any pesticide.","ఇది AI అంచనా. పురుగుమందు వాడే ముందు వ్యవసాయ అధికారితో నిర్ధారించుకోండి.","यह AI का अनुमान है। कीटनाशक से पहले कृषि अधिकारी से पुष्टि करें।"],photoFirst:["Add a leaf photo first","ముందు ఆకు ఫోటో జత చేయండి","पहले पत्ते की फोटो जोड़ें"],
+wx:["Weather","వాతావరణం","मौसम"],loc:["Village / town","గ్రామం / పట్టణం","गाँव / शहर"],fetchw:["Get live weather","ప్రస్తుత వాతావరణం పొందండి","लाइव मौसम देखें"],temp:["Temperature (°C)","ఉష్ణోగ్రత (°C)","तापमान (°C)"],rain:["Rain in next 3 days","రాబోయే 3 రోజుల వర్షం","अगले 3 दिन बारिश"],
+r0:["☀️ None","☀️ లేదు","☀️ नहीं"],r1:["🌦️ Light","🌦️ తేలిక","🌦️ हल्की"],r2:["🌧️ Heavy","🌧️ భారీ","🌧️ भारी"],chk:["Is it the right time?","ఇది సరైన సమయమా?","क्या यह सही समय है?"],
+vg:["🟢 Good time","🟢 మంచి సమయం","🟢 अच्छा समय"],vc:["🟡 Be careful","🟡 జాగ్రత్త","🟡 सावधानी"],vw:["🔴 Wait","🔴 ఆగండి","🔴 रुकें"],
+s_ok:["Season suits this crop","ఈ పంటకు సీజన్ సరిపోతుంది","मौसम इस फसल के लिए ठीक है"],s_bad:["Not the usual season. Best months: {m}","సాధారణ సీజన్ కాదు. మంచి నెలలు: {m}","सामान्य मौसम नहीं। अच्छे महीने: {m}"],t_ok:["Temperature suits this crop","ఉష్ణోగ్రత సరిపోతుంది","तापमान ठीक है"],t_bad:["Temperature should be {a}–{b} °C","ఉష్ణోగ్రత {a}–{b} °C ఉండాలి","तापमान {a}–{b} °C होना चाहिए"],
+ra0:["No rain: irrigate after applying fertiliser","వర్షం లేదు: ఎరువు వేశాక నీరు పెట్టండి","बारिश नहीं: खाद के बाद सिंचाई करें"],ra1:["Light rain: good time to apply fertiliser","తేలిక వర్షం: ఎరువు వేయడానికి మంచిది","हल्की बारिश: खाद डालने का अच्छा समय"],ra2:["Heavy rain: do not apply fertiliser now, it washes away","భారీ వర్షం: ఇప్పుడు ఎరువు వేయకండి, కొట్టుకుపోతుంది","भारी बारिश: अभी खाद न डालें, बह जाएगी"],
+wxNote:["Live weather uses Open-Meteo. Forecasts are estimates; you can also enter values manually.","లైవ్ వాతావరణం Open-Meteo నుండి వస్తుంది; అంచనా తప్పవచ్చు. మీరే నమోదు చేయవచ్చు.","लाइव मौसम ऑनलाइन खोजा जाता है, गलत हो सकता है। आप खुद भी भर सकते हैं।"],wxFail:["Could not get weather. Type it yourself.","వాతావరణం రాలేదు. మీరే నమోదు చేయండి.","मौसम नहीं मिला। खुद भरें।"]};
+const OB=[[["👋","Welcome","Smart Ferti tells you which fertiliser to use and how much."],["📝","Enter your soil card","Search or speak your crop, then type the soil card numbers."],["🌾","Get advice","Tap Get advice. Tap Listen to hear it. See the cost too."],["📅","Schedule and weather","Pick a sowing date for reminders. Check the weather before you sow."],["📷","Scan and dealers","Scan a sick leaf. Find nearby fertiliser shops."]],
+[["👋","స్వాగతం","ఏ ఎరువు ఎంత వేయాలో స్మార్ట్ ఫెర్టి చెబుతుంది."],["📝","భూసార కార్డు నమోదు","పంట వెతకండి లేదా చెప్పండి, తర్వాత కార్డు సంఖ్యలు టైప్ చేయండి."],["🌾","సలహా పొందండి","సలహా పొందండి నొక్కండి. వినడానికి వినండి నొక్కండి. ఖర్చు కూడా చూడండి."],["📅","షెడ్యూల్, వాతావరణం","రిమైండర్‌కు విత్తన తేదీ ఇవ్వండి. విత్తే ముందు వాతావరణం చూడండి."],["📷","స్కాన్, డీలర్లు","తెగులు ఆకును స్కాన్ చేయండి. దగ్గరలో ఎరువుల షాపులు చూడండి."]],
+[["👋","स्वागत है","स्मार्ट फर्टी बताता है कौन सी खाद कितनी डालें।"],["📝","मृदा कार्ड भरें","फसल खोजें या बोलें, फिर कार्ड के अंक लिखें।"],["🌾","सलाह लें","सलाह लें दबाएँ। सुनने के लिए सुनें दबाएँ। खर्च भी देखें।"],["📅","समय-सारणी और मौसम","याद दिलाने के लिए बुवाई की तारीख दें। बोने से पहले मौसम देखें।"],["📷","स्कैन और डीलर","बीमार पत्ता स्कैन करें। पास की खाद दुकानें देखें।"]]];
+const SPL={a:[[0,.33],[21,.33],[42,.34]],b:[[0,.5],[30,.5]],c:[[0,.25],[30,.4],[60,.35]],d:[[0,1]]};
+// id:[N,P2O5,K2O kg/ha,splits,emoji,soil,pHlo,pHhi,sowing months,tmin,tmax,te,hi,en] illustrative guideline-style
+const C={rice:[120,60,40,"a","🌾","clay",5.5,7.5,[6,7,8,11,12],20,35,"వరి","धान","Rice"],maize:[180,60,50,"c","🌽","loam",5.8,7.5,[6,7,10,11],18,32,"మొక్కజొన్న","मक्का","Maize"],gnut:[30,40,50,"b","🥜","sandy",6,7,[6,7,10,11,12],22,32,"వేరుశనగ","मूंगफली","Groundnut"],cotton:[120,60,60,"c","☁️","clay",6,8,[6,7],21,35,"పత్తి","कपास","Cotton"],chilli:[150,75,75,"c","🌶️","red",6,7,[6,7,8,10],20,32,"మిరప","मिर्च","Chilli"],
+wheat:[120,60,40,"b","🌿","loam",6,7.5,[10,11],12,25,"గోధుమ","गेहूं","Wheat"],sugarcane:[250,100,120,"c","🎋","loam",6.5,7.5,[1,2,3,10,11],20,35,"చెరకు","गन्ना","Sugarcane"],tomato:[120,60,60,"c","🍅","red",6,7,[6,7,10,11],18,30,"టమాటా","टमाटर","Tomato"],brinjal:[100,50,50,"c","🍆","loam",5.5,6.8,[6,7,10,11],20,32,"వంకాయ","बैंगन","Brinjal"],onion:[100,50,50,"b","🧅","loam",6,7,[10,11,12],13,28,"ఉల్లిపాయ","प्याज","Onion"],
+potato:[150,100,120,"b","🥔","sandy",5.5,6.5,[10,11],15,25,"బంగాళదుంప","आलू","Potato"],banana:[200,60,300,"c","🍌","alluv",6,7.5,[2,3,6,7],20,35,"అరటి","केला","Banana"],turmeric:[60,60,120,"b","🟡","red",5.5,7.5,[5,6],20,32,"పసుపు","हल्दी","Turmeric"],soybean:[30,60,40,"d","🫘","loam",6,7,[6,7],20,30,"సోయాబీన్","सोयाबीन","Soybean"],sunflower:[60,60,40,"b","🌻","red",6.5,8,[6,7,10,11],20,30,"పొద్దుతిరుగుడు","सूरजमुखी","Sunflower"],
+bajra:[80,40,40,"b","🌾","sandy",6.5,7.5,[6,7],25,35,"సజ్జ","बाजरा","Pearl millet"],jowar:[80,40,40,"b","🌾","red",6,8,[6,7,10],25,32,"జొన్న","ज्वार","Sorghum"],redgram:[20,50,20,"d","🫛","red",6,7.5,[6,7],20,30,"కందులు","अरहर","Red gram"],blackgram:[20,40,20,"d","🫘","loam",6.5,7.5,[6,7,11],25,35,"మినుములు","उड़द","Black gram"],greengram:[20,40,20,"d","🫘","loam",6.2,7.2,[6,7,11,12],25,35,"పెసలు","मूंग","Green gram"],
+bengalgram:[20,50,20,"d","🫘","clay",6,7.5,[10,11],18,28,"శనగ","चना","Bengal gram"],sesame:[30,20,20,"b","🌱","sandy",5.5,7,[2,6,7],25,35,"నువ్వులు","तिल","Sesame"],castor:[40,40,20,"b","🌱","red",6,7.5,[6,7],20,30,"ఆముదం","अरंडी","Castor"],okra:[100,50,50,"b","🥬","loam",6,7,[2,3,6,7],22,35,"బెండకాయ","भिंडी","Okra"],cabbage:[120,60,60,"b","🥬","loam",6,7,[9,10,11],15,25,"క్యాబేజీ","पत्तागोभी","Cabbage"],
+cauliflower:[120,60,60,"b","🥦","loam",6,7,[9,10],15,25,"కాలీఫ్లవర్","फूलगोभी","Cauliflower"],watermelon:[100,50,50,"b","🍉","sandy",6,7,[11,12,1,2],24,35,"పుచ్చకాయ","तरबूज","Watermelon"],mustard:[60,40,40,"b","🌼","loam",6,7.5,[10,11],15,25,"ఆవాలు","सरसों","Mustard"],ginger:[75,50,50,"b","🫚","loam",5.5,6.5,[4,5],20,30,"అల్లం","अदरक","Ginger"],ragi:[60,30,30,"b","🌾","red",5,8,[6,7],20,30,"రాగులు","रागी","Finger millet"],cucumber:[80,40,40,"b","🥒","sandy",6,7,[11,12,1,2,6],20,30,"దోసకాయ","खीरा","Cucumber"]};
+const AL={rice:"paddy",maize:"corn",gnut:"peanut groundnuts",redgram:"pigeonpea arhar toor",blackgram:"urad",greengram:"moong mung",bengalgram:"chickpea chana",brinjal:"eggplant aubergine",okra:"lady finger ladyfinger bhendi",bajra:"bajri",jowar:"sorghum",cotton:"paththi",chilli:"chili pepper mirchi"};
+const CN={};for(const k in C)CN[k]=[C[k][13],C[k][11],C[k][12]];
+const DL=[["Sri Lakshmi Agro Centre",205,70],["Rythu Seva Kendram",110,50],["Godavari Fertilisers",70,120],["Annapurna Agro Store",230,140],["Kisan Agri Mart",150,165]];
+const LC=["en-IN","te-IN","hi-IN"],LN=["en","te","hi"],LG=["English","Telugu","Hindi"];
+let S={li:L.get("li")??0,u:null,role:null,reg:false,tab:"rec",f:L.get("lastf")||{crop:"rice",n:"",p:"",k:"",ph:"",oc:""},R:null,img:null,err:"",ob:-1,dl:null,tries:[],q:"",pr:{urea:267,dap:1350,mop:1800},ac:1,sblob:null,simg:null,sc:null,w:{loc:L.get("loc")||"",temp:"",rain:1,sum:"",fail:0,busy:0,go:0}};
+if(!C[S.f.crop])S.f.crop="rice";
+const t=k=>(TR[k]||CN[k]||[k,k,k])[S.li];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const e=$("#toast");e.textContent=m;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",4500)}
+async function hash(p,s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s+p));return btoa(String.fromCharCode(...new Uint8Array(b)))}
+const users=()=>L.get("users")||{},D=()=>L.get("d_"+S.u)||{hist:[],sched:null};
+function audit(a,u){const l=L.get("audit")||[];l.push({u:u||S.u||"-",t:new Date().toISOString().slice(0,19).replace("T"," "),a});L.set("audit",l.slice(-100))}
+async function seed(){const us=users();if(!us.admin){const s=crypto.getRandomValues(new Uint8Array(8)).join("");us.admin={h:await hash("Admin@123",s),s,role:"admin"};L.set("users",us)}}
+function limited(){const n=Date.now();S.tries=S.tries.filter(x=>n-x<60000);if(S.tries.length>=5)return true;S.tries.push(n);return false}
+async function auth(){const u=$("#u").value.trim().toLowerCase(),p=$("#p").value;S.err="";
+ if(limited()){S.err=t("r429");return render()}
+ if(!/^[a-z0-9_]{3,20}$/.test(u)||p.length<6){S.err=t("inv");return render()}
+ const us=users();
+ if(S.reg){if(us[u]){S.err=t("exists");return render()}const s=crypto.getRandomValues(new Uint8Array(8)).join("");us[u]={h:await hash(p,s),s,role:"farmer"};L.set("users",us);audit("register",u);start(u)}
+ else{const x=us[u];if(!x||await hash(p,x.s)!==x.h){audit("login_failed",u);S.err=t("bad");return render()}audit("login",u);start(u)}}
+function start(u){S.u=u;S.role=users()[u].role;S.tab=S.role=="admin"?"adm":"rec";S.err="";L.set("sess",u);if(!L.get("ob_"+u)){S.ob=0;L.set("ob_"+u,1)}render()}
+function logout(){audit("logout");S.u=null;L.set("sess",null);render()}
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function enrollFP(){try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"Smart Ferti"},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:S.u,displayName:S.u},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}});const f=L.get("fp")||{};f[S.u]=b64(c.rawId);L.set("fp",f);audit("fingerprint_enabled");toast(t("fpok"))}catch(e){toast(t("fpno"))}}
+async function loginFP(){try{const f=L.get("fp")||{},ns=Object.keys(f);if(!ns.length)throw 0;const a=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:ns.map(n=>({type:"public-key",id:ub64(f[n])})),userVerification:"required",timeout:60000}});const id=b64(a.rawId),u=ns.find(n=>f[n]==id);if(!u||!users()[u])throw 0;audit("login_fingerprint",u);start(u)}catch(e){toast(t("fpno"))}}
+// ---- voice out (picks an installed te/hi voice) ----
+let VO=[];function loadV(){try{VO=speechSynthesis.getVoices()||[]}catch(e){}}
+try{speechSynthesis.onvoiceschanged=loadV;loadV()}catch(e){}
+function say(x){try{speechSynthesis.cancel();loadV();const u=new SpeechSynthesisUtterance(x),lc=LC[S.li].toLowerCase(),v=VO.find(v=>v.lang.replace("_","-").toLowerCase()==lc)||VO.find(v=>v.lang.toLowerCase().startsWith(LN[S.li]));
+ if(v){u.voice=v;u.lang=v.lang}else{u.lang=LC[S.li];if(S.li>0)toast(t("novoice"))}u.rate=.9;setTimeout(()=>speechSynthesis.speak(u),120)}catch(e){toast(x)}}
+// ---- crops ----
+const mn=m=>new Date(2026,m-1,1).toLocaleDateString(LC[S.li],{month:"short"});
+function names(k){return[...CN[k],...(AL[k]||"").split(" ")].filter(Boolean).map(s=>s.toLowerCase())}
+function findCrop(x){x=x.toLowerCase();let b=null,bl=0;for(const k in C)for(const n of names(k))if(n.length>bl&&x.includes(n)){b=k;bl=n.length}return b}
+function micCrop(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return toast(t("nomic"));try{const r=new R();r.lang=LC[S.li];r.onresult=e=>{const x=e.results[0][0].transcript,k=findCrop(x);if(k){S.f.crop=k;S.q="";render();say(t(k))}else toast(t("nocrop")+": "+x)};r.onerror=()=>toast(t("nomic"));r.start();toast("🎤 "+t("mic"))}catch(e){toast(t("nomic"))}}
+function drawCrops(){const e=$("#cl");if(!e)return;const q=S.q.trim().toLowerCase(),ks=Object.keys(C).filter(k=>!q||names(k).some(n=>n.includes(q)||q.includes(n)));
+ e.innerHTML=ks.length?ks.map(k=>`<button class="${S.f.crop==k?"on":""}" onclick="S.f.crop='${k}';render()"><span>${C[k][4]}</span>${esc(t(k))}</button>`).join(""):`<p class=mut>${t("nocrop")}</p>`}
+const cropSel=()=>`<select aria-label="${t("crop")}" onchange="S.f.crop=this.value;render()">${Object.keys(C).map(k=>`<option value="${k}" ${S.f.crop==k?"selected":""}>${C[k][4]} ${esc(t(k))}</option>`).join("")}</select>`;
+function soilInfo(){const c=C[S.f.crop],ph=parseFloat(S.f.ph),h=!isNaN(ph)&&S.f.ph!=="";return`<div class=soilbox>🧭 <b>${t("bestsoil")}:</b> ${t("sl_"+c[5])}<br>⚗️ ${t("phr")}: ${c[6]}–${c[7]} · 🌡️ ${c[9]}–${c[10]}°C<br>📆 ${t("sowm")}: ${c[8].map(mn).join(", ")}${h?`<br>${ph>=c[6]&&ph<=c[7]?"✅ "+t("phok"):"⚠️ "+t("phbad")}`:""}</div>`}
+// ---- advice ----
+function rec(f){const c=C[f.crop],ha=2.47,lv=(v,a,b)=>v<a?0:v>b?2:1,ls=[lv(f.n,280,560),lv(f.p,10,25),lv(f.k,110,280)],ad=[1.25,1,.75],spl=SPL[c[3]];
+ const [N,P,K]=[c[0]*ad[ls[0]],c[1]*ad[ls[1]],c[2]*ad[ls[2]]].map(x=>x/ha),dap=P/.46,dn=dap*.18,m=spl.length;
+ const sp=spl.map(([d,fr],i)=>({d,i,dap:i?0:dap,urea:Math.max(0,N*fr-(i?0:dn))/.46,mop:m==1?K/.6:(i==0||i==m-1?K/1.2:0)}));
+ const sum=k=>Math.round(sp.reduce((a,x)=>a+x[k],0));
+ return{ls,sp,urea:sum("urea"),dap:sum("dap"),mop:sum("mop"),fym:f.oc<.5?4:2,vermi:f.oc<.5?.8:.4,neem:f.crop=="gnut"||f.crop=="chilli"?80:0,acid:f.ph<6,alk:f.ph>8.5,crop:f.crop,f:{...f}}}
+function getAdvice(){const f=S.f,r={n:[1,1e3],p:[.1,200],k:[1,1e3],ph:[3,10],oc:[.05,3]};
+ for(const k in r){const v=+f[k];if(f[k]===""||isNaN(v)||v<r[k][0]||v>r[k][1]){S.err=t("inv2")+": "+(k=="oc"?t("oc"):k=="ph"?"pH":t(k));return render()}}
+ S.err="";["n","p","k","ph","oc"].forEach(k=>f[k]=+f[k]);L.set("lastf",f);S.R=rec(f);const d=D();d.hist.push({t:Date.now(),crop:f.crop});d.hist=d.hist.slice(-20);L.set("d_"+S.u,d);audit("recommendation:"+f.crop);render();setTimeout(()=>$("#res")&&$("#res").scrollIntoView({behavior:"smooth"}),50)}
+const lvn=i=>t(["lo","md","hi"][i]),why=(i,x)=>t(["rl","rm","rh"][i]).replace("{x}",t(x));
+function speak(){const R=S.R;if(R)say(`${t(R.crop)}. ${t("per")}: ${t("urea")} ${R.urea} ${t("kg")}, ${t("dap")} ${R.dap} ${t("kg")}, ${t("mop")} ${R.mop} ${t("kg")}.`)}
+const bar=(v,a,b,mx)=>`<div class=bar style="background:linear-gradient(90deg,#ef9a9a ${a/mx*100}%,#ffe082 ${a/mx*100}% ${b/mx*100}%,#90caf9 ${b/mx*100}%)"><i style="left:${Math.min(v/mx,1)*100}%"></i></div>`;
+const BG={urea:45,dap:50,mop:50};
+function drawCost(){const e=$("#cost");if(!e||!S.R)return;let tot=0;const R=S.R;
+ e.innerHTML=["urea","dap","mop"].map(k=>{const kg=R[k]*S.ac,bg=Math.ceil(kg/BG[k]),c=Math.round(kg*S.pr[k]/BG[k]);tot+=c;return`<div class=row><span>${t(k)}: ${kg} ${t("kg")} (${bg} ${t("bags")})</span><b>₹${c.toLocaleString("en-IN")}</b></div>`}).join("")+`<div class=row style="font-size:20px;margin-top:8px"><b>${t("total")}</b><b>₹${tot.toLocaleString("en-IN")}</b></div>`}
+function viewRec(){const f=S.f,R=S.R;
+ let h=`<div class=card><h2>🌱 ${t("crop")}</h2><div class=sr><input id=qs type=search placeholder="🔍 ${t("q")}" value="${esc(S.q)}" oninput="S.q=this.value;drawCrops()" aria-label="${t("q")}"><button class="btn sm" onclick="micCrop()" aria-label="${t("mic")}">🎤</button></div><div class=crops id=cl></div>
+ <h3 style="margin-top:12px">${C[f.crop][4]} ${esc(t(f.crop))}</h3>${soilInfo()}</div>
+ <div class=card><h2>📝 ${t("soil")}</h2><div class=grid>${[["n","N (kg/ha)"],["p","P (kg/ha)"],["k","K (kg/ha)"],["ph","pH"],["oc",t("oc")]].map(([k,l])=>`<div><label for=f${k}>${k=="n"||k=="p"||k=="k"?t(k):l}</label><input id=f${k} inputmode=decimal value="${esc(f[k])}" oninput="S.f.${k}=this.value" placeholder="${{n:"280",p:"15",k:"150",ph:"7.0",oc:"0.6"}[k]}"></div>`).join("")}</div>
+ <label for=ph2>📷 ${t("photo")}</label><input id=ph2 type=file accept="image/*" capture=environment onchange="pic(this)">${S.img?`<img class=prev src="${S.img}" alt=""><p class=mut>${t("photoNote")}</p>`:""}
+ ${S.err?`<p class=err role=alert>${esc(S.err)}</p>`:""}<button class=btn onclick="getAdvice()">🌱 ${t("get")}</button></div>`;
+ if(R){const mx=Math.max(R.urea,R.dap,R.mop,1),F=R.f;
+ h+=`<div class=card id=res><div class=row><h2>${C[R.crop][4]} ${esc(t(R.crop))}</h2><button class="btn sm" onclick="speak()">🔊 ${t("listen")}</button></div>
+ ${[["n",F.n,280,560,800,0],["p",F.p,10,25,40,1],["k",F.k,110,280,400,2]].map(([k,v,a,b,m,i])=>`<div class=row><b>${t(k)}</b><span>${v} · ${lvn(R.ls[i])}</span></div>${bar(v,a,b,m)}`).join("")}
+ <h3>${t("per")}</h3>${[["urea",R.urea,"#2e7d32"],["dap",R.dap,"#8d5a2b"],["mop",R.mop,"#c2185b"]].map(([k,v,c])=>`<div class=row><b>${t(k)}</b><div class=dose style="background:${c};width:${Math.max(v/mx*100,20)}%">${v} ${t("kg")}</div></div>`).join("")}
+ ${["n","p","k"].map((k,i)=>`<p class=why>• ${why(R.ls[i],k)}</p>`).join("")}
+ ${R.acid?`<p class=why>⚠️ ${t("lime")}</p>`:""}${R.alk?`<p class=why>⚠️ ${t("gyp")}</p>`:""}
+ <h3>🌿 ${t("org")} (${t("per")})</h3><p class=why style="color:var(--fg)">${t("fym")}: ${R.fym} ${t("tn")} · ${t("vermi")}: ${R.vermi} ${t("tn")}${R.neem?` · ${t("neem")}: ${R.neem} ${t("kg")}`:""}</p>
+ <p class=mut>${t("note")}</p><button class="btn alt" onclick="S.tab='sch';render()">📅 ${t("sched")}</button></div>
+ <div class=card><h2>💰 ${t("cost")}</h2><div class=grid><div><label for=ac>${t("acres")}</label><input id=ac inputmode=decimal value="${S.ac}" oninput="S.ac=Math.max(0,+this.value||0);drawCost()"></div><div></div>
+ ${["urea","dap","mop"].map(k=>`<div><label for=p_${k}>${t(k)} · ${t("price")} / ${BG[k]}${t("kg")}</label><input id=p_${k} inputmode=decimal value="${S.pr[k]}" oninput="S.pr.${k}=+this.value||0;drawCost()"></div>`).join("")}</div>
+ <div id=cost style="margin-top:12px"></div><p class=mut>${t("priceNote")}</p></div>`}
+ return h}
+function pic(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{S.img=r.result;render()};r.readAsDataURL(f)}
+// ---- schedule ----
+const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),add=(s,n)=>{const x=new Date(s+"T00:00");x.setDate(x.getDate()+n);return fmt(x)},dsp=s=>new Date(s+"T00:00").toLocaleDateString(LC[S.li],{day:"numeric",month:"short"});
+function mk(){const s=$("#sow").value;if(!s||!S.R)return;const d=D();d.sched={sow:s,R:S.R};L.set("d_"+S.u,d);audit("schedule_created");try{Notification.requestPermission()}catch(e){}render()}
+function events(){const d=D(),sc=d.sched;if(!sc)return[];return sc.R.sp.map((x,i,a)=>({date:add(sc.sow,x.d),lab:t("b"+i),x,crop:sc.R.crop}))}
+function remTest(){const m=t("remMsg");toast("🔔 "+m);say(m);try{if(Notification.permission=="granted")new Notification(t("app"),{body:m})}catch(e){}}
+function viewSch(){const d=D(),ev=events(),td=fmt(new Date());
+ let h=`<div class=card><h2>📅 ${t("sched")}</h2><label for=sow>${t("sow")}</label><input id=sow type=date value="${d.sched?d.sched.sow:td}"><button class=btn onclick="mk()" ${S.R||d.sched?"":"disabled"}>${t("make")}</button></div>`;
+ if(!ev.length)return h+`<div class=card>${t("none")}</div>`;
+ return h+`<div class=card><b>${C[d.sched.R.crop][4]} ${esc(t(d.sched.R.crop))}</b>`+ev.map(e=>{const past=e.date<td;return`<div class=step style="opacity:${past?.5:1}"><span class=dot></span><div><b>${dsp(e.date)} · ${e.lab}</b><div class=mut>${e.x.urea?t("urea")+" "+Math.round(e.x.urea)+" "+t("kg")+" ":""}${e.x.dap?t("dap")+" "+Math.round(e.x.dap)+" "+t("kg")+" ":""}${e.x.mop?t("mop")+" "+Math.round(e.x.mop)+" "+t("kg"):""}</div><div class=mut>🔔 ${t("rem")}: ${dsp(add(e.date,-1))}</div></div></div>`}).join("")+`<button class="btn alt" onclick="remTest()">🔔 ${t("test")}</button></div>`}
+// ---- weather ----
+async function fetchW(){
+ const loc=S.w.loc.trim();if(!loc)return;
+ L.set("loc",loc);S.w.busy=1;S.w.fail=0;render();
+ try{
+  // Open-Meteo public APIs: no API key or Claude Artifact environment required.
+  const geoUrl="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(loc)+"&count=1&language=en&format=json";
+  const gr=await fetch(geoUrl);if(!gr.ok)throw new Error("Geocoding failed");
+  const gj=await gr.json();const place=gj.results&&gj.results[0];if(!place)throw new Error("Location not found");
+  const wxUrl="https://api.open-meteo.com/v1/forecast?latitude="+place.latitude+"&longitude="+place.longitude+"&current=temperature_2m&daily=precipitation_sum&forecast_days=3&timezone=auto";
+  const wr=await fetch(wxUrl);if(!wr.ok)throw new Error("Weather request failed");
+  const wj=await wr.json();const temp=Number(wj.current&&wj.current.temperature_2m);
+  const rains=(wj.daily&&wj.daily.precipitation_sum)||[];const total=rains.reduce((a,v)=>a+(Number(v)||0),0);
+  if(!Number.isFinite(temp))throw new Error("Temperature unavailable");
+  S.w.temp=String(Math.round(temp));
+  S.w.rain=total>=10?2:(total>=1?1:0);
+  S.w.sum=place.name+(place.admin1?", "+place.admin1:"")+". Next 3 days: "+total.toFixed(1)+" mm forecast precipitation.";
+  S.w.go=1;
+ }catch(e){S.w.fail=1}
+ S.w.busy=0;render()
+}
+function verdict(){const c=C[S.f.crop],w=S.w,m=new Date().getMonth()+1,so=c[8].includes(m),tv=w.temp===""?null:+w.temp,to=tv===null?null:(tv>=c[9]&&tv<=c[10]);
+ const it=[[so,so?t("s_ok"):t("s_bad").replace("{m}",c[8].map(mn).join(", "))]];if(to!==null)it.push([to,to?t("t_ok"):t("t_bad").replace("{a}",c[9]).replace("{b}",c[10])]);it.push([w.rain!=2,t("ra"+w.rain)]);
+ const l=(!so||w.rain==2)?2:(to===false?1:0);return{l,it,title:t(["vg","vc","vw"][l])}}
+function speakW(){const v=verdict();say(v.title.replace(/[^\p{L}\p{N}\s]/gu,"")+". "+v.it.map(x=>x[1]).join(". "))}
+function viewWx(){const w=S.w,v=w.go?verdict():null;
+ return`<div class=card><h2>⛅ ${t("wx")}</h2><label>${t("crop")}</label>${cropSel()}
+ <label for=loc>${t("loc")}</label><div class=sr><input id=loc value="${esc(w.loc)}" oninput="S.w.loc=this.value"><button class="btn sm" onclick="fetchW()" ${w.busy?"disabled":""}>🌐</button></div>
+ <button class="btn alt" onclick="fetchW()" ${w.busy?"disabled":""}>${w.busy?t("scanning"):t("fetchw")}</button>${w.fail?`<p class=err>${t("wxFail")}</p>`:""}${w.sum?`<p class=why style="color:var(--fg)">☁️ ${esc(w.sum)}</p>`:""}
+ <div class=grid><div><label for=tp>${t("temp")}</label><input id=tp inputmode=decimal value="${esc(w.temp)}" oninput="S.w.temp=this.value"></div></div>
+ <label>${t("rain")}</label><div class=rn>${[0,1,2].map(i=>`<button class="${w.rain==i?"on":""}" onclick="S.w.rain=${i};render()">${t("r"+i)}</button>`).join("")}</div>
+ <button class=btn onclick="S.w.go=1;render()">✅ ${t("chk")}</button><p class=mut>${t("wxNote")}</p></div>`+
+ (v?`<div class=card><div class=vd style="border-left:8px solid ${["#2e7d32","#f2a900","#c62828"][v.l]}">${v.title}</div>${v.it.map(x=>`<p>${x[0]?"✅":"⚠️"} ${esc(x[1])}</p>`).join("")}<button class="btn sm" onclick="speakW()">🔊 ${t("listen")}</button></div>`:"")}
+// ---- disease scan ----
+function pickLeaf(i){const f=i.files[0];if(!f)return;S.sblob=f;S.sc=null;const r=new FileReader();r.onload=()=>{S.simg=r.result;render()};r.readAsDataURL(f)}
+async function scan(){
+ if(!S.sblob)return toast(t("photoFirst"));
+ // A static GitHub Pages site has no secure AI backend. Do not pretend to diagnose a plant.
+ S.sc={err:1};render()
+}
+function speakS(){const o=S.sc&&S.sc.o;if(o)say([o.healthy?t("healthy"):o.problem,o.cause,...(o.treatment||[])].filter(Boolean).join(". "))}
+function viewScan(){const s=S.sc,o=s&&s.o,li=a=>`<ul>${(a||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+ return`<div class=card><h2>📷 ${t("scanT")}</h2><label>${t("crop")}</label>${cropSel()}<label for=lf>${t("take")}</label><input id=lf type=file accept="image/*" capture=environment onchange="pickLeaf(this)">${S.simg?`<img class=prev src="${S.simg}" alt="">`:""}
+ <button class=btn onclick="scan()" ${s&&s.busy?"disabled":""}>🔍 ${s&&s.busy?t("scanning"):t("scanGo")}</button><p class=mut>${t("scanNote")}</p></div>`+
+ (s&&s.err?`<div class=card><p class=err>${t("nosample")}</p></div>`:"")+
+ (o?`<div class=card><div class=row><h2>${o.healthy?"🟢 "+t("healthy"):"🔴 "+t("disease")}</h2><button class="btn sm" onclick="speakS()">🔊</button></div>${o.healthy?"":`<p><b>${esc(o.problem||"")}</b></p>`}${o.cause?`<h3>${t("cause")}</h3><p>${esc(o.cause)}</p>`:""}${o.treatment&&o.treatment.length?`<h3>${t("treat")}</h3>${li(o.treatment)}`:""}${o.organic&&o.organic.length?`<h3>🌿 ${t("orgt")}</h3>${li(o.organic)}`:""}${o.prevent?`<h3>${t("prevent")}</h3><p>${esc(o.prevent)}</p>`:""}</div>`:"")}
+// ---- dealers / more / me / admin ----
+function viewDl(){const sel=S.dl;return`<div class=card><h2>🏪 ${t("dealers")}</h2><p class=mut>${t("sample")}</p>
+<svg viewBox="0 0 300 200" role=img aria-label="${t("dealers")}"><rect width=300 height=200 rx=12 fill="#cfe6c4"/><path d="M0 100 Q80 70 150 100 T300 90" stroke="#fff" stroke-width=8 fill=none/><path d="M150 0 L140 200" stroke="#fff" stroke-width=6 fill=none/><path d="M0 170 Q120 150 300 180" stroke="#b8d7f0" stroke-width=10 fill=none/><circle cx=150 cy=100 r=9 fill="#1565c0" stroke="#fff" stroke-width=3 /><text x=150 y=86 font-size=11 text-anchor=middle fill="#0d2b4d">${t("you")}</text>
+${DL.map((d,i)=>`<g onclick="S.dl=${i};render()" style="cursor:pointer"><circle cx=${d[1]} cy=${d[2]} r=13 fill="${sel===i?"#f2a900":"#c62828"}" stroke="#fff" stroke-width=2.5 /><text x=${d[1]} y=${d[2]+5} font-size=13 font-weight=700 text-anchor=middle fill="#fff">${i+1}</text></g>`).join("")}</svg>
+${DL.map((d,i)=>{const km=(Math.hypot(d[1]-150,d[2]-100)/20).toFixed(1);return`<div class=step onclick="S.dl=${i};render()" style="${sel===i?"background:var(--bg)":""}"><b style="color:var(--bad)">${i+1}</b><div><b>${d[0]}</b><div class=mut>${km} km</div></div></div>`}).join("")}</div>`}
+function viewMore(){return`<div class=tiles><button onclick="S.tab='dl';render()"><span>🏪</span>${t("dealers")}</button><button onclick="S.tab='me';render()"><span>👤</span>${t("me")}</button>${S.role=="admin"?`<button onclick="S.tab='adm';render()"><span>🛡️</span>${t("admin")}</button>`:""}</div>`}
+function viewMe(){const d=D(),hasFP=(L.get("fp")||{})[S.u];return`<div class=card><h2>👤 ${esc(S.u)}</h2><p class=mut>${S.role} · ${t("recs")}: ${d.hist.length}</p>
+<button class=btn onclick="enrollFP()">👆 ${t("enfp")}${hasFP?" ✓":""}</button><button class="btn alt" onclick="S.ob=0;render()">❓ ${t("replay")}</button>
+${S.role!="admin"?`<button class="btn alt" onclick="adminCall()">${t("try403")}</button>`:""}<button class="btn alt" onclick="logout()">${t("out")}</button></div>`}
+function adminCall(){if(S.role!="admin"){audit("403_admin_attempt");toast(t("r403"));return false}audit("admin_view");return true}
+function viewAdm(){if(!adminCall())return"";const us=users(),au=(L.get("audit")||[]).slice().reverse().slice(0,25);
+ return`<div class=card><h2>🧑‍🌾 ${t("farmers")}</h2><div class=tw><table>${Object.keys(us).map(u=>`<tr><td>${esc(u)}</td><td>${us[u].role}</td><td>${((L.get("d_"+u)||{hist:[]}).hist).length} ${t("recs")}</td></tr>`).join("")}</table></div></div>
+ <div class=card><h2>🛡️ ${t("audit")}</h2><div class=tw><table>${au.map(a=>`<tr><td>${a.t}</td><td>${esc(a.u)}</td><td>${esc(a.a)}</td></tr>`).join("")}</table></div></div>`}
+function banner(){const td=fmt(new Date());const e=events().find(e=>e.date==add(td,1)||e.date==td);if(!e)return"";const m=e.date==td?t("todayMsg"):t("remMsg");return`<div class=banner role=alert>🔔 ${m} <button class="link" style="color:#2a1b10;padding:4px;width:auto" onclick='say(${JSON.stringify(m)})'>🔊</button></div>`}
+function render(){document.documentElement.lang=LN[S.li];
+ const hd=`<header><div class=brand><img src="logo-mark.png" alt="Smart Ferti agriculture and technology logo"><b>${t("app")}</b></div><span class=lang>${["EN","తె","हि"].map((l,i)=>`<button class="${S.li==i?"on":""}" aria-label="${LG[i]}" onclick="S.li=${i};L.set('li',${i});render()">${l}</button>`).join("")}</span></header><svg class=furrow viewBox="0 0 400 34" preserveAspectRatio=none aria-hidden=true><path d="M0 0H400V12Q350 34 300 12T200 12T100 12T0 12Z" fill="#6b4426"/></svg>`;
+ if(!S.u){$("#app").innerHTML=hd+`<main><div class=card><h2>${t("tag")}</h2><p class=mut>${t("app")}</p>
+ <label for=u>${t("user")}</label><input id=u autocomplete=username autocapitalize=none><label for=p>${t("pass")}</label><input id=p type=password autocomplete=${S.reg?"new-password":"current-password"} onkeydown="event.key=='Enter'&&auth()">
+ ${S.err?`<p class=err role=alert>${esc(S.err)}</p>`:""}<button class=btn onclick="auth()">${S.reg?t("reg"):t("login")}</button>
+ <button class="btn fp" onclick="loginFP()">👆 ${t("fp")}</button><button class=link onclick="S.reg=!S.reg;S.err='';render()">${S.reg?t("hasacc"):t("noacc")}</button></div></main>`;return}
+ const tabs=[["rec","🌱",t("rec")],["wx","⛅",t("wx")],["scan","📷",t("scan")],["sch","📅",t("sched")],["more","☰",t("more")]],grp=["more","dl","me","adm"];
+ const v={rec:viewRec,wx:viewWx,scan:viewScan,sch:viewSch,more:viewMore,dl:viewDl,me:viewMe,adm:viewAdm}[S.tab]();
+ const o=S.ob>=0?OB[S.li][S.ob]:null,last=S.ob==4;
+ $("#app").innerHTML=hd+`<main>${banner()}${S.tab=="rec"?`<p class=mut>${t("hello")}, <b>${esc(S.u)}</b></p>`:""}${v}</main><nav>${tabs.map(([k,i,l])=>{const on=S.tab==k||(k=="more"&&grp.includes(S.tab));return`<button class="${on?"on":""}" onclick="S.tab='${k}';render()"><span>${i}</span>${l}</button>`}).join("")}</nav>`+
+ (o?`<div class=modal role=dialog aria-modal=true><div><div class=big>${o[0]}</div><h2>${o[1]}</h2><p>${o[2]}</p><p class=mut>${S.ob+1}/5</p><button class=btn onclick="S.ob=${last?-1:S.ob+1};render()">${last?t("fin"):t("next")}</button>${last?"":`<button class=link onclick="S.ob=-1;render()">${t("skip")}</button>`}</div></div>`:"");
+ drawCrops();drawCost()}
+seed().then(()=>{const s=L.get("sess");if(s&&users()[s])start(s);else render()});
+</script></body></html>
